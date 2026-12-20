@@ -10,6 +10,11 @@ public struct EllipticalDistribution: Sendable {
     public var location: [Double] { factor.location }
     public var dimension: Int { factor.location.count }
 
+    /// 尺度矩陣為 L Lᵀ。回傳方陣，上三角部分補零，供公式推導共用同一分解。
+    public var choleskyFactor: [[Double]] {
+        factor.lower.map { $0 + [Double](repeating: 0, count: dimension - $0.count) }
+    }
+
     public static func normal(mean: [Double], covariance: [[Double]]) throws -> Self {
         try Self(location: mean, scale: covariance, degrees: nil)
     }
