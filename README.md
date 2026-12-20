@@ -2,6 +2,19 @@
 
 Swift 的機率分配與可重現抽樣。用分配本身表達參數和支撐集，模型、估計規則與數值求解各自由使用端指定。套件可單獨使用，沒有其他 Swift 套件相依。Swift 6.0 以上，macOS 14 以上。
 
+[分配索引](docs/DistributionIndex.md)可用中文名稱或 Swift 型別查詢 237 個具名入口與 17 種組合方式。每筆都列出參數、支撐集、實作與測試。部分分配互為特例。若要匯入自己的文件或分析工具，可直接讀取 [JSON 目錄](docs/distributions.json)。
+
+| 想解決的問題 | 選擇分配 |
+| --- | --- |
+| 失效時間、超額損失、振幅 | [正值、壽命與可靠度](docs/Positive.md) |
+| 極值、偏態、比例、角度 | [實軸、有限區間與圓形](docs/Real.md) |
+| 非等機率計數、排列、首次到達 | [離散分配](docs/Discrete.md) |
+| 相關矩陣、聯合計數、方向、排名 | [多元與矩陣分配](docs/Vectors.md) |
+| 檢定力、多重比較、相關係數與適合度 | [非中央分配與統計量](docs/Noncentral.md) |
+| 零膨脹、觀測界限、成分混合、最大值 | [組合分配](docs/Composite.md) |
+
+## 快速開始
+
 ```swift
 import StatSwiftDistributions
 
@@ -32,3 +45,5 @@ print(probability, logLikelihood)
 [亂數產生、包絡與第 2 章演算法](docs/RandomGeneration.md) 對照 Robert 與 Casella 第二版的 A.3 至 A.18 及附錄 A。參考 [NIST DLMF 的不完全貝他函數](https://dlmf.nist.gov/8.17#v)、[伽瑪級數](https://dlmf.nist.gov/8.7)、[伽瑪連分數](https://dlmf.nist.gov/8.9)和[互補誤差函數](https://dlmf.nist.gov/7.12#i)。
 
 執行 `swift test` 或 `swift test -c release`。測試含固定種子、R 的獨立數值、有限母體完整列舉、端點及極小尾機率。一般建置與使用均不需要 R。
+
+維護目錄時請先更新 `docs/distributions.json`，再執行 `python3 Tools/distribution_index.py`。加上 `--check` 可比對索引內容及實作、測試路徑，保留原檔。

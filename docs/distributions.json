@@ -1,0 +1,2050 @@
+[
+  {
+    "group": "Base",
+    "title": "常態",
+    "api": "ContinuousDistribution.normal",
+    "parameters": "平均 μ、標準差 σ > 0，實數全域",
+    "source": "Sources/StatSwiftDistributions/Probability/ContinuousDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/ContinuousDistributionTests.swift",
+    "bookCard": "01a291b1-a264-770b-85af-4db48b661e72"
+  },
+  {
+    "group": "Base",
+    "title": "伽瑪",
+    "api": "ContinuousDistribution.gamma",
+    "parameters": "形狀 α > 0、率 β > 0，非負實數",
+    "source": "Sources/StatSwiftDistributions/Probability/ContinuousDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/ContinuousDistributionTests.swift",
+    "bookCard": "01a291b1-a264-770c-8c43-9368d3af68f3"
+  },
+  {
+    "group": "Base",
+    "title": "貝他",
+    "api": "ContinuousDistribution.beta",
+    "parameters": "形狀 α、β 均為正，區間 [0, 1]",
+    "source": "Sources/StatSwiftDistributions/Probability/ContinuousDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/ContinuousDistributionTests.swift",
+    "bookCard": "01a291b1-a264-770d-bd25-5a2633c111d7"
+  },
+  {
+    "group": "Base",
+    "title": "Student t",
+    "api": "ContinuousDistribution.studentT",
+    "parameters": "自由度 ν > 0、位置 μ、尺度 σ > 0，實數全域",
+    "source": "Sources/StatSwiftDistributions/Probability/ContinuousDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/ContinuousDistributionTests.swift",
+    "bookCard": "01a291b1-a264-770e-a36f-80ec29b20cde"
+  },
+  {
+    "group": "Base",
+    "title": "F",
+    "api": "ContinuousDistribution.fisherF",
+    "parameters": "分子、分母自由度均為正，非負實數",
+    "source": "Sources/StatSwiftDistributions/Probability/ContinuousDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/ContinuousDistributionTests.swift",
+    "bookCard": "01a291b1-a264-770f-9eba-ec7a4403eeed"
+  },
+  {
+    "group": "Base",
+    "title": "逆伽瑪",
+    "api": "ContinuousDistribution.inverseGamma",
+    "parameters": "形狀與尺度均為正，正實數",
+    "source": "Sources/StatSwiftDistributions/Probability/ContinuousDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/ContinuousDistributionTests.swift",
+    "bookCard": "01a291b1-a264-7710-bdf2-36a58e191070"
+  },
+  {
+    "group": "Base",
+    "title": "中央及非中央卡方",
+    "api": "ContinuousDistribution.chiSquare",
+    "parameters": "自由度 ν > 0、非中央參數 λ ≥ 0，非負實數，預設 λ = 0",
+    "source": "Sources/StatSwiftDistributions/Probability/ContinuousDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/ContinuousDistributionTests.swift",
+    "bookCard": "01a291b1-a264-7711-9dd2-1a6a9417cdc7"
+  },
+  {
+    "group": "Base",
+    "title": "Pareto",
+    "api": "ContinuousDistribution.pareto",
+    "parameters": "下限 m > 0、形狀 α > 0，區間 [m, ∞)",
+    "source": "Sources/StatSwiftDistributions/Probability/ContinuousDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/ContinuousDistributionTests.swift",
+    "bookCard": "01a291b1-a264-7713-8b99-e7dbfe1ec934"
+  },
+  {
+    "group": "Base",
+    "title": "均勻",
+    "api": "ContinuousDistribution.uniform",
+    "parameters": "上下界 a < b，區間 [a, b]",
+    "source": "Sources/StatSwiftDistributions/Probability/ContinuousDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/ContinuousDistributionTests.swift"
+  },
+  {
+    "group": "Base",
+    "title": "指數",
+    "api": "ContinuousDistribution.exponential",
+    "parameters": "率 λ > 0，非負實數",
+    "source": "Sources/StatSwiftDistributions/Probability/ContinuousDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/ContinuousDistributionTests.swift"
+  },
+  {
+    "group": "Base",
+    "title": "Weibull",
+    "api": "ContinuousDistribution.weibull",
+    "parameters": "形狀與尺度均為正，非負實數",
+    "source": "Sources/StatSwiftDistributions/Probability/ContinuousDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/ContinuousDistributionTests.swift"
+  },
+  {
+    "group": "Base",
+    "title": "對數常態",
+    "api": "ContinuousDistribution.logNormal",
+    "parameters": "對數值的平均 μ、標準差 σ > 0，正實數",
+    "source": "Sources/StatSwiftDistributions/Probability/ContinuousDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/ContinuousDistributionTests.swift"
+  },
+  {
+    "group": "Base",
+    "title": "邏輯斯",
+    "api": "ContinuousDistribution.logistic",
+    "parameters": "位置 μ、尺度 σ > 0，實數全域",
+    "source": "Sources/StatSwiftDistributions/Probability/ContinuousDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/ContinuousDistributionTests.swift"
+  },
+  {
+    "group": "Base",
+    "title": "柯西",
+    "api": "ContinuousDistribution.cauchy",
+    "parameters": "位置 μ、尺度 σ > 0，實數全域",
+    "source": "Sources/StatSwiftDistributions/Probability/ContinuousDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/ContinuousDistributionTests.swift"
+  },
+  {
+    "group": "Base",
+    "title": "Laplace",
+    "api": "ContinuousDistribution.laplace",
+    "parameters": "位置 μ、尺度 b > 0，實數全域",
+    "source": "Sources/StatSwiftDistributions/Probability/ContinuousDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/ContinuousDistributionTests.swift"
+  },
+  {
+    "group": "Base",
+    "title": "二項",
+    "api": "CountDistribution.binomial",
+    "parameters": "n ≥ 0 次試驗，成功率 p ∈ [0, 1]，成功次數 0 至 n",
+    "source": "Sources/StatSwiftDistributions/Probability/CountDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/CountDistributionTests.swift",
+    "bookCard": "01a291b1-a264-7714-9a14-2f3f396de06a"
+  },
+  {
+    "group": "Base",
+    "title": "卜瓦松",
+    "api": "CountDistribution.poisson",
+    "parameters": "率 λ ≥ 0，非負整數，λ = 0 時集中於 0",
+    "source": "Sources/StatSwiftDistributions/Probability/CountDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/CountDistributionTests.swift",
+    "bookCard": "01a291b1-a264-7716-a7e9-b6c64c5941e9"
+  },
+  {
+    "group": "Base",
+    "title": "負二項",
+    "api": "CountDistribution.negativeBinomial",
+    "parameters": "形狀 r > 0、成功率 p ∈ (0, 1]，非負整數。整數 r 時為第 r 次成功前的失敗數",
+    "source": "Sources/StatSwiftDistributions/Probability/CountDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/CountDistributionTests.swift",
+    "bookCard": "01a291b1-a264-7717-89a1-fd8d51a37bcc"
+  },
+  {
+    "group": "Base",
+    "title": "超幾何",
+    "api": "CountDistribution.hypergeometric",
+    "parameters": "母體 N 中有 M 個標記，不放回抽 n 個，命中數 max(0, n + M − N) 至 min(n, M)",
+    "source": "Sources/StatSwiftDistributions/Probability/CountDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/CountDistributionTests.swift",
+    "bookCard": "01a291b1-a264-7718-919b-e19a9e645b18"
+  },
+  {
+    "group": "Base",
+    "title": "多元常態",
+    "api": "EllipticalDistribution.normal",
+    "parameters": "平均向量 μ 與正定共變異數矩陣 Σ，實數向量",
+    "source": "Sources/StatSwiftDistributions/Multivariate/EllipticalDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/VectorDistributionTests.swift",
+    "bookCard": "01a291b1-a264-770b-85af-4db48b661e72"
+  },
+  {
+    "group": "Base",
+    "title": "多元 t",
+    "api": "EllipticalDistribution.studentT",
+    "parameters": "自由度 ν > 0、位置向量 μ 與正定尺度矩陣 S，實數向量",
+    "source": "Sources/StatSwiftDistributions/Multivariate/EllipticalDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/VectorDistributionTests.swift",
+    "bookCard": "01a291b1-a264-770e-a36f-80ec29b20cde"
+  },
+  {
+    "group": "Base",
+    "title": "Dirichlet",
+    "api": "DirichletDistribution.init",
+    "parameters": "至少兩個正形狀參數，各座標非負且總和為一",
+    "source": "Sources/StatSwiftDistributions/Multivariate/SimplexDistributions.swift",
+    "test": "Tests/StatSwiftDistributionsTests/VectorDistributionTests.swift",
+    "bookCard": "01a291b1-a264-7712-a81b-d14f94223775"
+  },
+  {
+    "group": "Base",
+    "title": "多項",
+    "api": "MultinomialDistribution.init",
+    "parameters": "試驗數 n、機率向量 p，各座標為非負整數且總和為 n",
+    "source": "Sources/StatSwiftDistributions/Multivariate/SimplexDistributions.swift",
+    "test": "Tests/StatSwiftDistributionsTests/VectorDistributionTests.swift",
+    "bookCard": "01a291b1-a264-7715-a1e3-4ff27831ec86"
+  },
+  {
+    "group": "Positive",
+    "title": "柯爾莫哥洛夫極限分配",
+    "api": "PositiveDistribution.kolmogorov",
+    "parameters": "無參數，雙尾 KS 統計量 √n Dₙ 的極限，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "瑞利分配（Rayleigh）",
+    "api": "PositiveDistribution.rayleigh",
+    "parameters": "scale: s，s √(2G(1))，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "χ 分配",
+    "api": "PositiveDistribution.chi",
+    "parameters": "degreesOfFreedom: ν, scale: s，s √(2G(ν/2))，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "馬克士威分配（Maxwell）",
+    "api": "PositiveDistribution.maxwell",
+    "parameters": "scale: s，s √(2G(3/2))，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "萊斯分配（Rice）",
+    "api": "PositiveDistribution.rice",
+    "parameters": "noncentrality: d, scale: s，s √((Z₁+d)²+Z₂²)，d ≥ 0，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "非中央 χ 分配",
+    "api": "PositiveDistribution.noncentralChi",
+    "parameters": "degreesOfFreedom: ν, noncentrality: d, scale: s，X²/s² 為自由度 ν、非中央參數 d² 的卡方，d ≥ 0，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "Nakagami 分配",
+    "api": "PositiveDistribution.nakagami",
+    "parameters": "shape: m, spread: Ω，√(Ω G(m)/m)，m ≥ 1/2，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "Hoyt 分配",
+    "api": "PositiveDistribution.hoyt",
+    "parameters": "shape: q, spread: Ω，√(Ω (Z₁²+q²Z₂²)/(1+q²))，0 ≤ q ≤ 1，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "廣義伽瑪分配",
+    "api": "PositiveDistribution.generalizedGamma",
+    "parameters": "shape: a, power: p, scale: s，s G(a)^(1/p)，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "逆廣義伽瑪分配",
+    "api": "PositiveDistribution.inverseGeneralizedGamma",
+    "parameters": "shape: a, power: p, scale: s，s G(a)^(−1/p)，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "逆卡方分配",
+    "api": "PositiveDistribution.inverseChiSquare",
+    "parameters": "degreesOfFreedom: ν, scale: s，s/(2G(ν/2))，尺度未乘自由度，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "Lévy 分配",
+    "api": "PositiveDistribution.levy",
+    "parameters": "scale: s，s/(2G(1/2))，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "半常態分配",
+    "api": "PositiveDistribution.halfNormal",
+    "parameters": "scale: s，s abs(Z)，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "半廣義常態分配",
+    "api": "PositiveDistribution.halfGeneralizedNormal",
+    "parameters": "shape: a, scale: s，s G(1/a)^(1/a)，a = 2 時半常態尺度為 s/√2，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "半 Student t 分配",
+    "api": "PositiveDistribution.halfStudentT",
+    "parameters": "degreesOfFreedom: ν, scale: s，s √(ν B′(1/2,ν/2))，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "半柯西分配",
+    "api": "PositiveDistribution.halfCauchy",
+    "parameters": "scale: s，s abs(C)，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "半邏輯斯分配",
+    "api": "PositiveDistribution.halfLogistic",
+    "parameters": "scale: s，F(x) = tanh(x/(2s))，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "摺疊常態分配",
+    "api": "PositiveDistribution.foldedNormal",
+    "parameters": "mean: m, sd: σ，abs(m+σZ)，m 為任意有限實數，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "摺疊柯西分配",
+    "api": "PositiveDistribution.foldedCauchy",
+    "parameters": "location: m, scale: s，abs(m+sC)，m 為任意有限實數，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "第二類貝他分配（Beta prime）",
+    "api": "PositiveDistribution.betaPrime",
+    "parameters": "alpha: a, beta: b, scale: s，s B′(a,b)，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "廣義第二類貝他分配（GB2）",
+    "api": "PositiveDistribution.generalizedBetaPrime",
+    "parameters": "alpha: a, beta: b, power: p, scale: s，s B′(a,b)^(1/p)，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "對數邏輯斯分配",
+    "api": "PositiveDistribution.logLogistic",
+    "parameters": "shape: a, scale: s，s B′(1,1)^(1/a)，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "Burr 第十二型分配",
+    "api": "PositiveDistribution.burrXII",
+    "parameters": "shape: a, tail: b, scale: s，S(x) = (1+(x/s)^a)^(−b)，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "Dagum 分配",
+    "api": "PositiveDistribution.dagum",
+    "parameters": "shape: a, power: b, scale: s，F(x) = (1+(x/s)^(−a))^(−b)，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "雙 Pareto 分配",
+    "api": "PositiveDistribution.doublePareto",
+    "parameters": "upperShape: a, lowerShape: b, scale: s，s exp(D(a,b))，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "雙 Pareto 對數常態分配",
+    "api": "PositiveDistribution.doubleParetoLogNormal",
+    "parameters": "logMean: m, logSD: σ, upperShape: a, lowerShape: b，exp(m+σZ+D(a,b))，m 為任意有限實數，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "冪次對數常態分配",
+    "api": "PositiveDistribution.powerLogNormal",
+    "parameters": "power: p, logMean: m, logSD: σ，S(x) = Φ((m−log x)/σ)^p，m 為任意有限實數，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "逆高斯分配",
+    "api": "PositiveDistribution.inverseGaussian",
+    "parameters": "mean: μ, shape: λ，f(x) = √(λ/(2πx³)) exp(−λ(x−μ)²/(2μ²x))，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "逆高斯倒數分配",
+    "api": "PositiveDistribution.reciprocalInverseGaussian",
+    "parameters": "mean: μ, shape: λ，逆高斯 IG(μ,λ) 的倒數，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "廣義逆高斯分配",
+    "api": "PositiveDistribution.generalizedInverseGaussian",
+    "parameters": "order: p, concentration: b, scale: s，y = x/s，f 正比於 y^(p−1) exp(−b(y+1/y)/2)，p 為任意有限實數，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/PositiveDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "Lomax 分配",
+    "api": "LifetimeDistribution.lomax",
+    "parameters": "shape: a, scale: s，S(x) = (1+x/s)^(−a)，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/LifetimeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "廣義 Pareto 分配",
+    "api": "LifetimeDistribution.generalizedPareto",
+    "parameters": "shape: ξ, scale: s，S(x) = (1+ξx/s)^(−1/ξ)，ξ 為任意有限實數，ξ = 0 取指數極限，ξ < 0 時 [0,−s/ξ]，否則 [0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/LifetimeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "Fréchet 分配",
+    "api": "LifetimeDistribution.frechet",
+    "parameters": "shape: a, scale: s，F(x) = exp(−(x/s)^(−a))，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/LifetimeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "Birnbaum–Saunders 疲勞壽命分配",
+    "api": "LifetimeDistribution.birnbaumSaunders",
+    "parameters": "shape: a, scale: s，s exp(2 asinh(aZ/2))，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/LifetimeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "Gompertz 分配",
+    "api": "LifetimeDistribution.gompertz",
+    "parameters": "rate: r, growth: g，h(x) = r exp(gx)，g ≥ 0，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/LifetimeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "Gompertz–Makeham 分配",
+    "api": "LifetimeDistribution.gompertzMakeham",
+    "parameters": "rate: r, growth: g, constant: c，h(x) = c+r exp(gx)，r、g、c 非負，r+c > 0，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/LifetimeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "線性失效率分配",
+    "api": "LifetimeDistribution.linearFailureRate",
+    "parameters": "rate: r, slope: b，h(x) = r+bx，r、b 非負，r+b > 0，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/LifetimeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "廣義指數分配",
+    "api": "LifetimeDistribution.generalizedExponential",
+    "parameters": "rate: r, increment: b, speed: c，h(x) = r+b(1−exp(−cx))，三者非負，r+bc > 0，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/LifetimeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "冪次 Weibull 分配",
+    "api": "LifetimeDistribution.exponentiatedWeibull",
+    "parameters": "shape: a, power: b, scale: s，F(x) = (1−exp(−(x/s)^a))^b，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/LifetimeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "Chen 分配",
+    "api": "LifetimeDistribution.chen",
+    "parameters": "shape: a, rate: r，H(x) = r(exp(x^a)−1)，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/LifetimeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "Lindley 分配",
+    "api": "LifetimeDistribution.lindley",
+    "parameters": "rate: r，S(x) = (1+rx/(1+r)) exp(−rx)，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/LifetimeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "冪次 Lindley 分配",
+    "api": "LifetimeDistribution.powerLindley",
+    "parameters": "shape: a, rate: r，X^a 服從率 r 的 Lindley，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/LifetimeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Positive",
+    "title": "串聯指數分配",
+    "api": "LifetimeDistribution.hypoexponential",
+    "parameters": "rates: [r₁,…,rₙ]，n ≥ 1 個獨立指數等待時間之和，率可重複，[0,∞)",
+    "source": "Sources/StatSwiftDistributions/Positive/LifetimeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Positive/PositiveReferenceTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "Gumbel 最大值分配",
+    "api": "RealDistribution.gumbelMax",
+    "parameters": "location、scale，支撐集為 ℝ。標準下尾為 exp(−exp(−z))",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "Gumbel 最小值分配",
+    "api": "RealDistribution.gumbelMin",
+    "parameters": "location、scale，支撐集為 ℝ。標準上尾為 exp(−exp(z))",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "廣義極值分配",
+    "api": "RealDistribution.generalizedExtremeValue",
+    "parameters": "shape = ξ，1 + ξz > 0，含有限端點。ξ = 0 時為 Gumbel 最大值",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "廣義常態分配",
+    "api": "RealDistribution.generalizedNormal",
+    "parameters": "shape = β > 0，支撐集為 ℝ。密度正比於 exp(−abs(z)^β)",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "雙曲正割分配",
+    "api": "RealDistribution.hyperbolicSecant",
+    "parameters": "location、scale，支撐集為 ℝ。標準密度為 1/(π cosh z)",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "Moyal 分配",
+    "api": "RealDistribution.moyal",
+    "parameters": "location、scale，支撐集為 ℝ。標準變數等於 −log(Z²)，Z 為標準常態",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "對數伽瑪分配",
+    "api": "RealDistribution.logGamma",
+    "parameters": "shape > 0，支撐集為 ℝ。先取單位率伽瑪的自然對數",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "對數勝算貝他分配",
+    "api": "RealDistribution.logitBeta",
+    "parameters": "alpha、beta 皆為正，支撐集為 ℝ。對貝他變數取 logit",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "雙側伽瑪分配",
+    "api": "RealDistribution.doubleGamma",
+    "parameters": "shape > 0，支撐集為 ℝ。單位率伽瑪乘上等機率正負號",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "雙側 Weibull 分配",
+    "api": "RealDistribution.doubleWeibull",
+    "parameters": "shape > 0，支撐集為 ℝ。單位尺度 Weibull 乘上等機率正負號",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "廣義 slash 分配",
+    "api": "RealDistribution.slash",
+    "parameters": "shape = ν > 0，預設 1，支撐集為 ℝ。標準變數為 Z / U^(1/ν)",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "雙側尺度常態分配",
+    "api": "RealDistribution.splitNormal",
+    "parameters": "location 為接合點，leftScale、rightScale 皆為正，支撐集為 ℝ",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "雙側尺度 Student t 分配",
+    "api": "RealDistribution.splitStudentT",
+    "parameters": "degreesOfFreedom > 0，接合點兩側用 leftScale、rightScale，支撐集為 ℝ",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "雙側尺度邏輯斯分配",
+    "api": "RealDistribution.splitLogistic",
+    "parameters": "location 為接合點，leftScale、rightScale 皆為正，支撐集為 ℝ",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "非對稱 Laplace 分配",
+    "api": "RealDistribution.asymmetricLaplace",
+    "parameters": "兩側指數衰減採尺度 leftScale、rightScale，支撐集為 ℝ",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "雙側冪次指數分配",
+    "api": "RealDistribution.twoPiecePower",
+    "parameters": "leftShape、rightShape 為兩側正冪次，另設兩側尺度，接合點密度連續，支撐集為 ℝ",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "McDonald–Newey 廣義 t 分配",
+    "api": "RealDistribution.generalizedT",
+    "parameters": "power = p > 0，shape = q > 0，密度正比於 (1 + abs(z)^p/q)^(−q−1/p)，支撐集為 ℝ",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "Jones–Faddy 偏斜 t 分配",
+    "api": "RealDistribution.jonesFaddyT",
+    "parameters": "alpha = a、beta = b 皆為正，兩側厚尾指數分別為 2a、2b，支撐集為 ℝ",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "偏斜常態分配",
+    "api": "RealDistribution.skewNormal",
+    "parameters": "shape = α 可正可負，標準密度為 2φ(z)Φ(αz)，支撐集為 ℝ",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "Azzalini–Capitanio 偏斜 t 分配",
+    "api": "RealDistribution.skewT",
+    "parameters": "degreesOfFreedom = ν > 0，shape = α 為偏斜參數，支撐集為 ℝ",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "指數修正常態分配",
+    "api": "RealDistribution.exGaussian",
+    "parameters": "常態項用 mean、sd，另加率為 rate 的獨立指數變數，支撐集為 ℝ",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "常態與 Laplace 摺積分配",
+    "api": "RealDistribution.normalLaplace",
+    "parameters": "常態項用 mean、sd，另加右側指數項並減左側指數項，率為 rightRate、leftRate，支撐集為 ℝ",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "Johnson SU 分配",
+    "api": "RealDistribution.johnsonSU",
+    "parameters": "gamma = γ，delta = δ > 0，γ + δ asinh(z) 服從標準常態，支撐集為 ℝ",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "雙曲正弦與反雙曲正弦分配",
+    "api": "RealDistribution.sinhArcsinh",
+    "parameters": "skewness = ε，tailweight = δ > 0，sinh(δ asinh(z) − ε) 服從標準常態，支撐集為 ℝ",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "Tukey λ 分配",
+    "api": "RealDistribution.tukeyLambda",
+    "parameters": "shape = λ，λ > 0 時 z 在 [−1/λ, 1/λ]，λ ≤ 0 時支撐集為 ℝ",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "Tukey g 與 h 分配",
+    "api": "RealDistribution.tukeyGH",
+    "parameters": "g 為偏斜參數，h ≥ 0。h = 0 且 g ≠ 0 時 1 + gz ≥ 0，其餘支撐集為 ℝ",
+    "source": "Sources/StatSwiftDistributions/Real/RealDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "反正弦分配",
+    "api": "BoundedDistribution.arcsine",
+    "parameters": "[lower, upper]，預設 [0, 1]，兩端密度為正無窮",
+    "source": "Sources/StatSwiftDistributions/Real/BoundedDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/BoundedDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "Kumaraswamy 分配",
+    "api": "BoundedDistribution.kumaraswamy",
+    "parameters": "alpha = a、beta = b 皆為正，[lower, upper]，上尾為 (1 − t^a)^b",
+    "source": "Sources/StatSwiftDistributions/Real/BoundedDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/BoundedDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "三角分配",
+    "api": "BoundedDistribution.triangular",
+    "parameters": "lower ≤ mode ≤ upper，支撐集為 [lower, upper]",
+    "source": "Sources/StatSwiftDistributions/Real/BoundedDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/BoundedDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "梯形分配",
+    "api": "BoundedDistribution.trapezoidal",
+    "parameters": "lower ≤ plateauStart ≤ plateauEnd ≤ upper，支撐集為 [lower, upper]",
+    "source": "Sources/StatSwiftDistributions/Real/BoundedDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/BoundedDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "PERT 分配",
+    "api": "BoundedDistribution.pert",
+    "parameters": "[lower, upper]，mode 指定眾數，weight ≥ 0，預設權重 4",
+    "source": "Sources/StatSwiftDistributions/Real/BoundedDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/BoundedDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "Wigner 半圓分配",
+    "api": "BoundedDistribution.wignerSemicircle",
+    "parameters": "center 為圓心，radius > 0，支撐集為 [center − radius, center + radius]",
+    "source": "Sources/StatSwiftDistributions/Real/BoundedDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/BoundedDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "冪函數分配",
+    "api": "BoundedDistribution.powerFunction",
+    "parameters": "shape = a > 0，支撐集為 [lower, upper]，下尾為 t^a",
+    "source": "Sources/StatSwiftDistributions/Real/BoundedDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/BoundedDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "雙側冪次分配",
+    "api": "BoundedDistribution.twoSidedPower",
+    "parameters": "shape > 0，在 [lower, upper] 內以 mode 為接合點。形狀小於 1 時接合點為谷底",
+    "source": "Sources/StatSwiftDistributions/Real/BoundedDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/BoundedDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "對數勝算常態分配（Johnson SB）",
+    "api": "BoundedDistribution.logitNormal",
+    "parameters": "[lower, upper]，logit(t) 的平均數與標準差為 logitMean、logitSD，另提供 johnsonSB(gamma:delta:lower:upper:)",
+    "source": "Sources/StatSwiftDistributions/Real/BoundedDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/BoundedDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "升餘弦分配",
+    "api": "BoundedDistribution.raisedCosine",
+    "parameters": "center 為中心，halfWidth > 0，支撐集為 [center − halfWidth, center + halfWidth]，預設 [−π, π]",
+    "source": "Sources/StatSwiftDistributions/Real/BoundedDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/BoundedDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "正弦分配",
+    "api": "BoundedDistribution.sine",
+    "parameters": "[lower, upper]，預設 [0, π]，密度正比於 sin(πt)",
+    "source": "Sources/StatSwiftDistributions/Real/BoundedDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/BoundedDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "U 形二次分配",
+    "api": "BoundedDistribution.uQuadratic",
+    "parameters": "[lower, upper]，密度正比於 (t − 1/2)²",
+    "source": "Sources/StatSwiftDistributions/Real/BoundedDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/BoundedDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "對數均勻分配",
+    "api": "BoundedDistribution.logUniform",
+    "parameters": "0 < lower < upper，支撐集為 [lower, upper]，log(X) 服從均勻分配",
+    "source": "Sources/StatSwiftDistributions/Real/BoundedDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/BoundedDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "Irwin–Hall 分配",
+    "api": "BoundedDistribution.irwinHall",
+    "parameters": "count 個獨立 U(0,1) 的和，1 ≤ count ≤ 512，支撐集為 [0, count]",
+    "source": "Sources/StatSwiftDistributions/Real/BoundedDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/BoundedDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "ARGUS 分配",
+    "api": "BoundedDistribution.argus",
+    "parameters": "shape = χ > 0，支撐集為 [lower, upper]，預設 [0, 1]",
+    "source": "Sources/StatSwiftDistributions/Real/BoundedDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/BoundedDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "von Mises 分配",
+    "api": "CircularDistribution.vonMises",
+    "parameters": "concentration = κ ≥ 0，密度正比於 exp(κ cos(θ − μ))，支撐集為 [μ − π, μ + π]",
+    "source": "Sources/StatSwiftDistributions/Real/CircularDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/CircularDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "纏繞柯西分配",
+    "api": "CircularDistribution.wrappedCauchy",
+    "parameters": "concentration = ρ 為平均合向量長度，0 ≤ ρ < 1，支撐集為 [μ − π, μ + π]",
+    "source": "Sources/StatSwiftDistributions/Real/CircularDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/CircularDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "心形分配",
+    "api": "CircularDistribution.cardioid",
+    "parameters": "0 ≤ concentration = ρ ≤ 1/2，密度正比於 1 + 2ρ cos(θ − μ)，支撐集為 [μ − π, μ + π]",
+    "source": "Sources/StatSwiftDistributions/Real/CircularDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/CircularDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "纏繞常態分配",
+    "api": "CircularDistribution.wrappedNormal",
+    "parameters": "sd > 0 為纏繞前常態標準差，支撐集為 [μ − π, μ + π]",
+    "source": "Sources/StatSwiftDistributions/Real/CircularDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/CircularDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "纏繞 Laplace 分配",
+    "api": "CircularDistribution.wrappedLaplace",
+    "parameters": "scale > 0 為纏繞前 Laplace 尺度，支撐集為 [μ − π, μ + π]",
+    "source": "Sources/StatSwiftDistributions/Real/CircularDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/CircularDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "餘弦冪次分配",
+    "api": "CircularDistribution.powerCosine",
+    "parameters": "shape = a ≥ 0，密度正比於 (1 + cos(θ − μ))^a，支撐集為 [μ − π, μ + π]",
+    "source": "Sources/StatSwiftDistributions/Real/CircularDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/CircularDistributionTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "纏繞指數分配",
+    "api": "CircularDistribution.wrappedExponential",
+    "parameters": "rate > 0 為纏繞前指數率，支撐集為 [origin, origin + 2π]",
+    "source": "Sources/StatSwiftDistributions/Real/CircularDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/CircularDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "點質量",
+    "api": "FiniteDiscreteDistribution.pointMass",
+    "parameters": "集中於任意一個 Int 值",
+    "source": "Sources/StatSwiftDistributions/Discrete/FiniteDiscreteDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/FiniteDiscreteTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "伯努利",
+    "api": "FiniteDiscreteDistribution.bernoulli",
+    "parameters": "成功率 p ∈ [0,1]，失敗為 0、成功為 1",
+    "source": "Sources/StatSwiftDistributions/Discrete/FiniteDiscreteDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/FiniteDiscreteTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "離散均勻",
+    "api": "FiniteDiscreteDistribution.uniform",
+    "parameters": "從 lower 到 upper 的整數等機率，包含兩端，可涵蓋整個 Int 範圍",
+    "source": "Sources/StatSwiftDistributions/Discrete/FiniteDiscreteDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/FiniteDiscreteTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "負超幾何",
+    "api": "FiniteDiscreteDistribution.negativeHypergeometric",
+    "parameters": "N 個物件中有 M 個標記，不放回抽至第 r 個標記前的未標記數，0…N−M。r = 0 時為 0",
+    "source": "Sources/StatSwiftDistributions/Discrete/FiniteDiscreteDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/FiniteDiscreteTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "貝他－二項",
+    "api": "FiniteDiscreteDistribution.betaBinomial",
+    "parameters": "n 次試驗共用一次 Beta(α,β) 成功率，α、β > 0，成功數為 0…n",
+    "source": "Sources/StatSwiftDistributions/Discrete/FiniteDiscreteDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/FiniteDiscreteTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "類別分配",
+    "api": "DiscreteMassTable.categorical",
+    "parameters": "任意整數與非負有限權重，合併重複值，只保留正權重的整數",
+    "source": "Sources/StatSwiftDistributions/Discrete/DiscreteMassTable.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/MassTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Benford 首位數",
+    "api": "DiscreteMassTable.benford",
+    "parameters": "基數 b ≥ 2，首位有效數字為 1…b−1，質量為 log(1+1/k) / log b",
+    "source": "Sources/StatSwiftDistributions/Discrete/DiscreteMassTable.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/MassTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "有限 Zipf–Mandelbrot",
+    "api": "DiscreteMassTable.zipf",
+    "parameters": "k 為 1…maximum，權重 (k+offset)⁻ˢ，s ≥ 0、offset > −1",
+    "source": "Sources/StatSwiftDistributions/Discrete/DiscreteMassTable.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/MassTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "卜瓦松二項",
+    "api": "DiscreteMassTable.poissonBinomial",
+    "parameters": "獨立且成功率可相異的伯努利成功數，0…試驗數",
+    "source": "Sources/StatSwiftDistributions/Discrete/SamplingTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/MassTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Ewens 相異類別數",
+    "api": "DiscreteMassTable.ewens",
+    "parameters": "第 i+1 次出現新類別的機率為 θ/(θ+i)，θ > 0，非空樣本取 1…n，空樣本取 0",
+    "source": "Sources/StatSwiftDistributions/Discrete/SamplingTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/MassTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "佔用格數",
+    "api": "DiscreteMassTable.occupiedCategories",
+    "parameters": "n 次等機率有放回抽樣中相異類別數，1…min(n,類別數)，n = 0 時為 0",
+    "source": "Sources/StatSwiftDistributions/Discrete/SamplingTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/MassTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "首次重複抽取次數",
+    "api": "DiscreteMassTable.firstRepeat",
+    "parameters": "等機率有放回抽取，計入首次重複那一次，2…類別數+1",
+    "source": "Sources/StatSwiftDistributions/Discrete/SamplingTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/MassTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "離散均勻次序統計量",
+    "api": "DiscreteMassTable.uniformOrderStatistic",
+    "parameters": "獨立均勻抽取 1…maximum，取由小到大第 rank 個觀測，重複值分開排序",
+    "source": "Sources/StatSwiftDistributions/Discrete/SamplingTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/MassTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Fisher 非中央超幾何",
+    "api": "DiscreteMassTable.fisherNoncentralHypergeometric",
+    "parameters": "一次取出 d 個，標記數 k 的超幾何權重乘 oddsᵏ，odds > 0，max(0,d+M−N)…min(d,M)",
+    "source": "Sources/StatSwiftDistributions/Discrete/SamplingTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/MassTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Wallenius 非中央超幾何",
+    "api": "DiscreteMassTable.walleniusNoncentralHypergeometric",
+    "parameters": "逐次不放回，每個剩餘標記的相對權重為 odds > 0，標記數為 max(0,d+M−N)…min(d,M)",
+    "source": "Sources/StatSwiftDistributions/Discrete/SamplingTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/MassTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Wilcoxon 符號秩和",
+    "api": "DiscreteMassTable.wilcoxonSignedRank",
+    "parameters": "無零差、無同秩，獨立等機率正負號下的正秩和，0…n(n+1)/2",
+    "source": "Sources/StatSwiftDistributions/Discrete/RankTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/RankTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Mann–Whitney U",
+    "api": "DiscreteMassTable.mannWhitney",
+    "parameters": "無同秩且組別可交換，第一組秩和減最小秩和，0…mn",
+    "source": "Sources/StatSwiftDistributions/Discrete/RankTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/RankTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "二元游程數",
+    "api": "DiscreteMassTable.runs",
+    "parameters": "固定兩類數目 a、b 隨機排列，兩類皆有時取 2…min(a+b,2 min(a,b)+1)，單類取 1，空樣本取 0",
+    "source": "Sources/StatSwiftDistributions/Discrete/RankTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/RankTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "隨機排列固定點數",
+    "api": "DiscreteMassTable.fixedPoints",
+    "parameters": "n 個相異元素均勻排列，0…n 內可達的固定點數，不可能恰為 n−1",
+    "source": "Sources/StatSwiftDistributions/Discrete/RankTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/RankTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "隨機排列逆序數",
+    "api": "DiscreteMassTable.inversions",
+    "parameters": "n 個相異元素均勻排列，逆序對數為 0…n(n−1)/2",
+    "source": "Sources/StatSwiftDistributions/Discrete/RankTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/RankTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "公平骰子總和",
+    "api": "DiscreteMassTable.diceSum",
+    "parameters": "n 顆各取 1…s 的獨立公平骰子，總點數為 n…n×s",
+    "source": "Sources/StatSwiftDistributions/Discrete/RankTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/RankTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "離散三角",
+    "api": "DiscreteMassTable.triangular",
+    "parameters": "lower…upper，眾數權重為 1，兩側線性遞減至範圍外相鄰點的 0",
+    "source": "Sources/StatSwiftDistributions/Discrete/SequenceTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/SequenceTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Conway–Maxwell–二項",
+    "api": "DiscreteMassTable.conwayMaxwellBinomial",
+    "parameters": "0…n，權重 C(n,k)^v p^k (1−p)^(n−k)，v 為有限實數",
+    "source": "Sources/StatSwiftDistributions/Discrete/SequenceTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/SequenceTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "馬可夫二項",
+    "api": "DiscreteMassTable.markovBinomial",
+    "parameters": "首輪及上輪失敗、成功後的成功率分別指定，成功數 0…n",
+    "source": "Sources/StatSwiftDistributions/Discrete/SequenceTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/SequenceTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "最長連續成功次數",
+    "api": "DiscreteMassTable.longestSuccessRun",
+    "parameters": "n 次獨立伯努利試驗中最長的連續成功次數，0…n",
+    "source": "Sources/StatSwiftDistributions/Discrete/SequenceTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/SequenceTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "伯努利樣式出現次數",
+    "api": "DiscreteMassTable.patternCount",
+    "parameters": "長度 m 的布林樣式在 n 次試驗中出現的次數，含重疊，取 0…max(0,n−m+1) 中可達的整數",
+    "source": "Sources/StatSwiftDistributions/Discrete/SequenceTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/SequenceTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Spearman 平方秩差總和",
+    "api": "DiscreteMassTable.spearmanSquaredDistance",
+    "parameters": "無同秩且排列等機率，Σ(i−π(i))²，取 0…n(n²−1)/3 中可達的偶數",
+    "source": "Sources/StatSwiftDistributions/Discrete/SequenceTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/SequenceTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "兩樣本 Kolmogorov–Smirnov 統計量（整數化）",
+    "api": "DiscreteMassTable.kolmogorovSmirnov",
+    "parameters": "連續同分配虛無假設下的雙尾統計量 D 乘兩樣本數之積 mn，取 1…mn 中可達的整數",
+    "source": "Sources/StatSwiftDistributions/Discrete/SequenceTables.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/SequenceTableTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "幾何",
+    "api": "DiscreteDistribution.geometric",
+    "parameters": "成功率 p ∈ (0,1]，首次成功前的失敗數，從 0 起算",
+    "source": "Sources/StatSwiftDistributions/Discrete/DiscreteDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/DiscreteDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "貝他－負二項",
+    "api": "DiscreteDistribution.betaNegativeBinomial",
+    "parameters": "一次 Beta(α,β) 成功率，取得 r 個成功前的失敗數，r 為正整數，從 0 起算",
+    "source": "Sources/StatSwiftDistributions/Discrete/DiscreteDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/DiscreteDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "對數級數",
+    "api": "DiscreteDistribution.logarithmicSeries",
+    "parameters": "0 < p < 1，正整數 k 的質量正比於 pᵏ/k",
+    "source": "Sources/StatSwiftDistributions/Discrete/DiscreteDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/DiscreteDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Yule–Simon",
+    "api": "DiscreteDistribution.yuleSimon",
+    "parameters": "ρ > 0，正整數 k 的質量為 ρ B(k,ρ+1)",
+    "source": "Sources/StatSwiftDistributions/Discrete/DiscreteDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/DiscreteDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Sibuya",
+    "api": "DiscreteDistribution.sibuya",
+    "parameters": "0 < α ≤ 1，正整數 k 的機率為 (−1)ᵏ⁺¹ C(α,k)",
+    "source": "Sources/StatSwiftDistributions/Discrete/DiscreteDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/DiscreteDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Gauss–Kuzmin",
+    "api": "DiscreteDistribution.gaussKuzmin",
+    "parameters": "正整數 k 的上尾為 log₂(1+1/(k+1))",
+    "source": "Sources/StatSwiftDistributions/Discrete/DiscreteDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/DiscreteDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "ζ（無限 Zipf–Mandelbrot）",
+    "api": "DiscreteDistribution.zeta",
+    "parameters": "s > 1、offset > −1，正整數 k 的權重為 (k+offset)⁻ˢ",
+    "source": "Sources/StatSwiftDistributions/Discrete/DiscreteDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/DiscreteDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "離散 Laplace",
+    "api": "DiscreteDistribution.discreteLaplace",
+    "parameters": "整數中心，向右與向左的相鄰質量比分別為 decay 與 leftDecay，皆在 (0,1)，預設相同，取全體整數",
+    "source": "Sources/StatSwiftDistributions/Discrete/DiscreteDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/DiscreteDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "離散 Weibull",
+    "api": "DiscreteDistribution.discreteWeibull",
+    "parameters": "正形狀與尺度，非負整數 k 的上尾為 exp(−((k+1)/scale)^shape)",
+    "source": "Sources/StatSwiftDistributions/Discrete/DiscreteDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/DiscreteDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "離散 Lomax",
+    "api": "DiscreteDistribution.discreteLomax",
+    "parameters": "正形狀與尺度，非負整數 k 的上尾為 (1+(k+1)/scale)^(−shape)",
+    "source": "Sources/StatSwiftDistributions/Discrete/DiscreteDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/DiscreteDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "離散邏輯斯",
+    "api": "DiscreteDistribution.discreteLogistic",
+    "parameters": "位置與正尺度，連續邏輯斯向下取整，取全體整數",
+    "source": "Sources/StatSwiftDistributions/Discrete/DiscreteDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/DiscreteDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "離散對數常態",
+    "api": "DiscreteDistribution.discreteLogNormal",
+    "parameters": "對數尺度的平均與正標準差，連續對數常態向下取整，取非負整數",
+    "source": "Sources/StatSwiftDistributions/Discrete/DiscreteDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/DiscreteDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Conway–Maxwell–Poisson",
+    "api": "LatticeDistribution.conwayMaxwellPoisson",
+    "parameters": "非負整數 k，權重 λ^k/(k!)^v，λ、v ≥ 0，v = 0 時 λ < 1",
+    "source": "Sources/StatSwiftDistributions/Discrete/LatticeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/LatticeDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "超卜瓦松",
+    "api": "LatticeDistribution.hyperPoisson",
+    "parameters": "兩參數皆正，非負整數 k 的權重為 λᵏ/Γ(k+shape)",
+    "source": "Sources/StatSwiftDistributions/Discrete/LatticeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/LatticeDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Bessel",
+    "api": "LatticeDistribution.bessel",
+    "parameters": "階數 ν > −1、尺度 s > 0，非負整數 k 的權重為 (s/2)^(2k) / (k! Γ(k+ν+1))",
+    "source": "Sources/StatSwiftDistributions/Discrete/LatticeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/LatticeDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "離散常態",
+    "api": "LatticeDistribution.discreteNormal",
+    "parameters": "全體整數上的權重為原常態密度值，指定原密度的位置和正標準差",
+    "source": "Sources/StatSwiftDistributions/Discrete/LatticeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/LatticeDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Borel–Tanner（含 Borel）",
+    "api": "BranchingDistribution.borel",
+    "parameters": "每個個體平均子代數在 [0,1]，從 m 個祖先起算的總個體數為 m 以上整數",
+    "source": "Sources/StatSwiftDistributions/Discrete/BranchingDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/BranchingDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "一般化卜瓦松",
+    "api": "BranchingDistribution.generalizedPoisson",
+    "parameters": "初代數服從平均 λ ≥ 0 的卜瓦松，每個個體平均子代數 θ ∈ [0,1]，總個體數從 0 起算",
+    "source": "Sources/StatSwiftDistributions/Discrete/BranchingDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/BranchingDistributionTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Skellam",
+    "api": "CompoundCountDistribution.skellam",
+    "parameters": "兩獨立卜瓦松計數之差，兩率皆正時取全體整數，一率為 0 時為單側或點質量",
+    "source": "Sources/StatSwiftDistributions/Discrete/CompoundCountDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/CompoundCountTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Hermite",
+    "api": "CompoundCountDistribution.hermite",
+    "parameters": "單次卜瓦松事件數加上整數群大小 m ≥ 2 乘獨立卜瓦松群數，非負整數，單次率為 0 時只取 m 的倍數",
+    "source": "Sources/StatSwiftDistributions/Discrete/CompoundCountDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/CompoundCountTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Delaporte",
+    "api": "CompoundCountDistribution.delaporte",
+    "parameters": "獨立卜瓦松與負二項失敗數之和，成功形狀可為正實數，取非負整數",
+    "source": "Sources/StatSwiftDistributions/Discrete/CompoundCountDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/CompoundCountTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Pólya–Aeppli",
+    "api": "CompoundCountDistribution.polyaAeppli",
+    "parameters": "卜瓦松群數，每群為從 1 起算的幾何，0 < p ≤ 1，總數取非負整數",
+    "source": "Sources/StatSwiftDistributions/Discrete/CompoundCountDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/CompoundCountTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "Neyman A 型",
+    "api": "CompoundCountDistribution.neymanTypeA",
+    "parameters": "卜瓦松群數，每群大小亦為卜瓦松，兩率皆非負，總數取非負整數",
+    "source": "Sources/StatSwiftDistributions/Discrete/CompoundCountDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/CompoundCountTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "卜瓦松－Lindley",
+    "api": "CompoundCountDistribution.poissonLindley",
+    "parameters": "用正參數 θ 的 Lindley 分配混合卜瓦松率，取非負整數",
+    "source": "Sources/StatSwiftDistributions/Discrete/CompoundCountDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/CompoundCountTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "卜瓦松－逆高斯",
+    "api": "CompoundCountDistribution.poissonInverseGaussian",
+    "parameters": "混合率服從平均 μ > 0、形狀 λ > 0 的逆高斯，計數變異數為 μ+μ³/λ，取非負整數",
+    "source": "Sources/StatSwiftDistributions/Discrete/CompoundCountDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/CompoundCountTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "複合卜瓦松",
+    "api": "CompoundCountDistribution.compoundPoisson",
+    "parameters": "卜瓦松事件數，單次非負整數損失額由 DiscreteMassTable 指定，取 0 或可達的損失額總和",
+    "source": "Sources/StatSwiftDistributions/Discrete/CompoundCountDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/CompoundCountTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "集滿類別等候時間",
+    "api": "WaitingTimeDistribution.couponCollector",
+    "parameters": "每次等機率抽取 n 類之一，集滿指定 r 類為止，從 r 起算，預設集滿全部",
+    "source": "Sources/StatSwiftDistributions/Discrete/WaitingTimeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/WaitingTimeTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "伯努利樣式首次出現時間",
+    "api": "WaitingTimeDistribution.pattern",
+    "parameters": "以 true 表示成功，計入首次出現指定布林樣式的最後一次，從樣式長度起算",
+    "source": "Sources/StatSwiftDistributions/Discrete/WaitingTimeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/WaitingTimeTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "賭徒破產吸收時間",
+    "api": "WaitingTimeDistribution.gamblerRuin",
+    "parameters": "從 0 與 goal 之間的整數資本出發，每次增減 1，首次碰到任一端點的可達正整數時間",
+    "source": "Sources/StatSwiftDistributions/Discrete/WaitingTimeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/WaitingTimeTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "離散相位型",
+    "api": "WaitingTimeDistribution.phaseType",
+    "parameters": "n 個暫態的起始機率與 n×(n+1) 轉移矩陣，最後一欄為吸收機率，取可達的正整數時間",
+    "source": "Sources/StatSwiftDistributions/Discrete/WaitingTimeDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Discrete/WaitingTimeTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Wishart 分配",
+    "api": "WishartDistribution.wishart",
+    "parameters": "ν > p−1，尺度 V 正定，p 階正定矩陣，平均 νV",
+    "source": "Sources/StatSwiftDistributions/Vectors/WishartDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/MatrixLawTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "逆 Wishart 分配",
+    "api": "WishartDistribution.inverseWishart",
+    "parameters": "ν > p−1，尺度 V 正定，X⁻¹ 為 Wishart(ν,V⁻¹)",
+    "source": "Sources/StatSwiftDistributions/Vectors/WishartDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/MatrixLawTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "矩陣常態分配",
+    "api": "MatrixVariateDistribution.normal",
+    "parameters": "位置 M，正定列與欄共變異數 R、C，所有實數矩形矩陣",
+    "source": "Sources/StatSwiftDistributions/Vectors/MatrixVariateDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/MatrixLawTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "矩陣 t 分配",
+    "api": "MatrixVariateDistribution.studentT",
+    "parameters": "ν > 0，位置 M，正定列與欄尺度 R、C，元素邊際為 tν",
+    "source": "Sources/StatSwiftDistributions/Vectors/MatrixVariateDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/MatrixLawTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "第一類矩陣貝他分配",
+    "api": "MatrixBetaDistribution.typeI",
+    "parameters": "α、β > (p−1)/2，X 與 I−X 皆為 p 階正定矩陣",
+    "source": "Sources/StatSwiftDistributions/Vectors/MatrixBetaDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/MatrixLawTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "第二類矩陣貝他分配",
+    "api": "MatrixBetaDistribution.typeII",
+    "parameters": "α、β > (p−1)/2，X 為 p 階正定矩陣",
+    "source": "Sources/StatSwiftDistributions/Vectors/MatrixBetaDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/MatrixLawTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "LKJ 相關矩陣分配",
+    "api": "LKJDistribution.init",
+    "parameters": "p ≥ 2，η > 0，正定相關矩陣，密度與行列式的 η−1 次方成正比",
+    "source": "Sources/StatSwiftDistributions/Vectors/LKJDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/MatrixLawTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "多元對數常態分配",
+    "api": "MultivariateLogNormalDistribution.init",
+    "parameters": "逐座標取對數後的平均與正定共變異數，正象限",
+    "source": "Sources/StatSwiftDistributions/Vectors/TransformedNormals.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CompositionTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "邏輯斯常態分配",
+    "api": "LogisticNormalDistribution.init",
+    "parameters": "對最後一類取對數比後的平均與共變異數，開單純形",
+    "source": "Sources/StatSwiftDistributions/Vectors/TransformedNormals.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CompositionTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "廣義 Dirichlet 分配",
+    "api": "GeneralizedDirichletDistribution.init",
+    "parameters": "各段獨立貝他形狀 αᵢ、βᵢ > 0，開單純形",
+    "source": "Sources/StatSwiftDistributions/Vectors/CompositionDistributions.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CompositionTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "貝他 Liouville 分配",
+    "api": "BetaLiouvilleDistribution.init",
+    "parameters": "正的 Dirichlet 濃度及貝他徑向形狀，正向量且總和小於 1",
+    "source": "Sources/StatSwiftDistributions/Vectors/CompositionDistributions.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CompositionTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "反 Dirichlet 分配",
+    "api": "InvertedDirichletDistribution.init",
+    "parameters": "分子及共用分母的伽瑪形狀皆正，正象限",
+    "source": "Sources/StatSwiftDistributions/Vectors/CompositionDistributions.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CompositionTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Dirichlet–多項分配",
+    "api": "DirichletMultinomialDistribution.init",
+    "parameters": "試驗次數 n ≥ 0，各類正濃度，非負整數向量總和為 n",
+    "source": "Sources/StatSwiftDistributions/Vectors/CompoundMultinomial.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CountVectorTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "廣義 Dirichlet–多項分配",
+    "api": "GeneralizedDirichletMultinomialDistribution.init",
+    "parameters": "試驗次數 n ≥ 0，逐段貝他形狀皆正，各類計數總和為 n",
+    "source": "Sources/StatSwiftDistributions/Vectors/CompoundMultinomial.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CountVectorTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "多元超幾何分配",
+    "api": "MultivariateHypergeometricDistribution.init",
+    "parameters": "各類母體數 mᵢ，無放回抽取 n 件，0 ≤ xᵢ ≤ mᵢ 且總和為 n",
+    "source": "Sources/StatSwiftDistributions/Vectors/HypergeometricVectors.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CountVectorTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "多元負超幾何分配",
+    "api": "MultivariateNegativeHypergeometricDistribution.init",
+    "parameters": "達到指定標記數即停止，未標記各類計數介於 0 和其母體數之間",
+    "source": "Sources/StatSwiftDistributions/Vectors/HypergeometricVectors.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CountVectorTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Fisher 多元非中央超幾何分配",
+    "api": "FisherMultivariateHypergeometricDistribution.init",
+    "parameters": "各類母體數與正勝算，計數不超過母體且總和為抽取數",
+    "source": "Sources/StatSwiftDistributions/Vectors/FisherMultivariateHypergeometric.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CountVectorTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "負多項分配",
+    "api": "NegativeMultinomialDistribution.init",
+    "parameters": "成功目標 r > 0，成功率 p₀ > 0，計達標前各類非負失敗次數",
+    "source": "Sources/StatSwiftDistributions/Vectors/NegativeMultinomial.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CountVectorTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Dirichlet–負多項分配",
+    "api": "DirichletNegativeMultinomialDistribution.init",
+    "parameters": "成功目標 r > 0，成功與失敗各類濃度皆正，非負整數向量",
+    "source": "Sources/StatSwiftDistributions/Vectors/NegativeMultinomial.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CountVectorTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "卜瓦松多項分配",
+    "api": "PoissonMultinomialDistribution.init",
+    "parameters": "每列為一次類別試驗的機率，非負整數向量總和為列數",
+    "source": "Sources/StatSwiftDistributions/Vectors/PoissonVectors.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CountVectorTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "共用成分多元卜瓦松分配",
+    "api": "MultivariatePoissonDistribution.init",
+    "parameters": "個別速率與共用速率皆非負，各計數為個別與共用之和",
+    "source": "Sources/StatSwiftDistributions/Vectors/PoissonVectors.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CountVectorTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Ewens 抽樣分配",
+    "api": "EwensDistribution.init",
+    "parameters": "樣本數 n ≥ 1，θ > 0，大小 i 的群數 aᵢ 滿足 Σ i aᵢ = n",
+    "source": "Sources/StatSwiftDistributions/Vectors/EwensDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CountVectorTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "球面均勻分配",
+    "api": "UniformSphereDistribution.init",
+    "parameters": "維度 d ≥ 1，半徑 r > 0，原點為中心，向量長度為 r",
+    "source": "Sources/StatSwiftDistributions/Vectors/UniformGeometry.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/DirectionalTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "球體均勻分配",
+    "api": "UniformBallDistribution.init",
+    "parameters": "維度 d ≥ 1，半徑 r > 0，原點為中心，向量長度不超過 r",
+    "source": "Sources/StatSwiftDistributions/Vectors/UniformGeometry.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/DirectionalTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Stiefel 流形均勻分配",
+    "api": "UniformStiefelDistribution.init",
+    "parameters": "p ≥ q ≥ 1，p 列 q 欄實數矩陣且欄向量為正交單位向量",
+    "source": "Sources/StatSwiftDistributions/Vectors/UniformGeometry.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/DirectionalTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "角中央高斯分配",
+    "api": "AngularCentralGaussianDistribution.init",
+    "parameters": "正定尺度矩陣，零均值多元常態在單位球面的方向",
+    "source": "Sources/StatSwiftDistributions/Vectors/UniformGeometry.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/DirectionalTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "von Mises–Fisher 分配",
+    "api": "VonMisesFisherDistribution.init",
+    "parameters": "單位平均方向 μ，κ ≥ 0，單位球面，對數密度含 κμᵀx",
+    "source": "Sources/StatSwiftDistributions/Vectors/PolarDistributions.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/DirectionalTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "球面冪次分配",
+    "api": "PowerSphericalDistribution.init",
+    "parameters": "單位平均方向 μ，κ ≥ 0，單位球面，密度與 (1+μᵀx) 的 κ 次方成正比",
+    "source": "Sources/StatSwiftDistributions/Vectors/PolarDistributions.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/DirectionalTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Bingham 軸向分配",
+    "api": "BinghamDistribution.init",
+    "parameters": "正交單位軸、各軸集中度全距 ≤ 500，單位球面且對蹠對稱",
+    "source": "Sources/StatSwiftDistributions/Vectors/BinghamDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/DirectionalTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "高斯連接函數",
+    "api": "EllipticalCopula.gaussian",
+    "parameters": "正定相關矩陣，開單位超立方體，各邊際為均勻分配",
+    "source": "Sources/StatSwiftDistributions/Vectors/CopulaLaw.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CopulaTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "t 連接函數",
+    "api": "EllipticalCopula.studentT",
+    "parameters": "自由度 ν > 0 與正定相關矩陣，開單位超立方體",
+    "source": "Sources/StatSwiftDistributions/Vectors/CopulaLaw.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CopulaTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Clayton 連接函數",
+    "api": "ArchimedeanCopula.clayton",
+    "parameters": "2 至 256 維，0 ≤ θ ≤ 10⁶，開單位超立方體",
+    "source": "Sources/StatSwiftDistributions/Vectors/ArchimedeanCopula.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CopulaTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Gumbel 連接函數",
+    "api": "ArchimedeanCopula.gumbel",
+    "parameters": "2 至 256 維，1 ≤ θ ≤ 10⁴，開單位超立方體",
+    "source": "Sources/StatSwiftDistributions/Vectors/ArchimedeanCopula.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CopulaTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Frank 連接函數",
+    "api": "ArchimedeanCopula.frank",
+    "parameters": "2 至 256 維，0 ≤ θ ≤ 30，開單位超立方體",
+    "source": "Sources/StatSwiftDistributions/Vectors/ArchimedeanCopula.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CopulaTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Farlie–Gumbel–Morgenstern 連接函數",
+    "api": "BivariateCopula.farlieGumbelMorgenstern",
+    "parameters": "−1 ≤ θ ≤ 1，開單位正方形",
+    "source": "Sources/StatSwiftDistributions/Vectors/BivariateCopula.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CopulaTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Ali–Mikhail–Haq 連接函數",
+    "api": "BivariateCopula.aliMikhailHaq",
+    "parameters": "−1 ≤ θ ≤ 1，開單位正方形",
+    "source": "Sources/StatSwiftDistributions/Vectors/BivariateCopula.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CopulaTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Plackett 連接函數",
+    "api": "BivariateCopula.plackett",
+    "parameters": "勝算比介於 10⁻¹⁰ 和 10¹⁰，開單位正方形",
+    "source": "Sources/StatSwiftDistributions/Vectors/BivariateCopula.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CopulaTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Joe 連接函數",
+    "api": "BivariateCopula.joe",
+    "parameters": "1 ≤ θ ≤ 10⁴，開單位正方形",
+    "source": "Sources/StatSwiftDistributions/Vectors/BivariateCopula.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CopulaTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Galambos 連接函數",
+    "api": "BivariateCopula.galambos",
+    "parameters": "0 ≤ θ ≤ 10⁴，開單位正方形",
+    "source": "Sources/StatSwiftDistributions/Vectors/BivariateCopula.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CopulaTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Hüsler–Reiss 連接函數",
+    "api": "BivariateCopula.huslerReiss",
+    "parameters": "10⁻⁶ ≤ λ ≤ 10⁴，使用 λ + log(x/y)/(2λ)，開單位正方形",
+    "source": "Sources/StatSwiftDistributions/Vectors/BivariateCopula.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CopulaTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "多元偏態常態分配",
+    "api": "SkewEllipticalDistribution.normal",
+    "parameters": "位置、正定尺度與逐座標標準化後的偏態係數，實數向量",
+    "source": "Sources/StatSwiftDistributions/Vectors/SkewEllipticalDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/RealVectorTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "多元偏態 t 分配",
+    "api": "SkewEllipticalDistribution.studentT",
+    "parameters": "ν > 0，位置、正定尺度與偏態係數，實數向量",
+    "source": "Sources/StatSwiftDistributions/Vectors/SkewEllipticalDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/RealVectorTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "多元冪指數分配",
+    "api": "RadialDistribution.powerExponential",
+    "parameters": "位置、正定尺度、冪次 p > 0，白化半徑 r 的密度因子為 exp(−rᵖ/2)",
+    "source": "Sources/StatSwiftDistributions/Vectors/RadialDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/RealVectorTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "多元 Pearson 第二類分配",
+    "api": "RadialDistribution.pearsonII",
+    "parameters": "位置、正定尺度、形狀 a > 0，白化半徑 r < 1",
+    "source": "Sources/StatSwiftDistributions/Vectors/RadialDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/RealVectorTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "多元 slash 分配",
+    "api": "RadialDistribution.slash",
+    "parameters": "位置、正定尺度、形狀 a > 0，標準常態向量除以 U^(1/a) 後做仿射變換",
+    "source": "Sources/StatSwiftDistributions/Vectors/RadialDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/RealVectorTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Marshall–Olkin 二元指數分配",
+    "api": "MarshallOlkinExponentialDistribution.init",
+    "parameters": "個別與共同衝擊率非負，兩個邊際速率皆正，非負平面含對角奇異成分",
+    "source": "Sources/StatSwiftDistributions/Vectors/MarshallOlkinExponential.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/RealVectorTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "二元編碼 Ising 分配",
+    "api": "BinaryIsingDistribution.init",
+    "parameters": "外場、對稱且對角為零的交互作用矩陣，1 至 18 個 0 或 1",
+    "source": "Sources/StatSwiftDistributions/Vectors/BinaryVectors.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CombinatorialTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "有限行列式點過程",
+    "api": "DeterminantalPointProcessDistribution.init",
+    "parameters": "正定 L 或特徵矩陣 F 令 L = FFᵀ，子集合的 0、1 指標向量",
+    "source": "Sources/StatSwiftDistributions/Vectors/BinaryVectors.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CombinatorialTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Plackett–Luce 排名分配",
+    "api": "PlackettLuceDistribution.init",
+    "parameters": "各物件正權重，編號從 0 起的完整排列",
+    "source": "Sources/StatSwiftDistributions/Vectors/RankingDistributions.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CombinatorialTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "Mallows 排列分配",
+    "api": "MallowsDistribution.init",
+    "parameters": "中心排列與非負離散度，以 Kendall 逆序對數為距離的完整排列",
+    "source": "Sources/StatSwiftDistributions/Vectors/RankingDistributions.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CombinatorialTests.swift"
+  },
+  {
+    "group": "Vectors",
+    "title": "固定邊際列聯表分配",
+    "api": "ContingencyTableDistribution.init",
+    "parameters": "列、欄各自總和指定且全表總和相同並為正，非負整數矩陣",
+    "source": "Sources/StatSwiftDistributions/Vectors/ContingencyTableDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Vectors/CombinatorialTests.swift"
+  },
+  {
+    "group": "Noncentral",
+    "title": "非中央 t 分配",
+    "api": "NoncentralDistribution.studentT",
+    "parameters": "自由度 ν > 0、帶正負號的常態位移 δ，實數全域",
+    "source": "Sources/StatSwiftDistributions/Noncentral/NoncentralT.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Noncentral/NoncentralDistributionTests.swift"
+  },
+  {
+    "group": "Noncentral",
+    "title": "非中央 F 分配",
+    "api": "NoncentralDistribution.fisherF",
+    "parameters": "分子與分母自由度皆正，分子非中央參數 λ ≥ 0，[0, ∞)",
+    "source": "Sources/StatSwiftDistributions/Noncentral/NoncentralRatio.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Noncentral/NoncentralDistributionTests.swift"
+  },
+  {
+    "group": "Noncentral",
+    "title": "非中央貝他分配",
+    "api": "NoncentralDistribution.beta",
+    "parameters": "形狀 α、β > 0，分子非中央參數 λ ≥ 0，[0, 1]",
+    "source": "Sources/StatSwiftDistributions/Noncentral/NoncentralRatio.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Noncentral/NoncentralDistributionTests.swift"
+  },
+  {
+    "group": "Noncentral",
+    "title": "雙非中央 F 分配",
+    "api": "NoncentralDistribution.doublyNoncentralF",
+    "parameters": "分子與分母自由度皆正，各有非負非中央參數，[0, ∞)",
+    "source": "Sources/StatSwiftDistributions/Noncentral/NoncentralRatio.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Noncentral/NoncentralDistributionTests.swift"
+  },
+  {
+    "group": "Noncentral",
+    "title": "雙非中央貝他分配",
+    "api": "NoncentralDistribution.doublyNoncentralBeta",
+    "parameters": "形狀 α、β > 0，兩個卡方各有非負非中央參數，[0, 1]",
+    "source": "Sources/StatSwiftDistributions/Noncentral/NoncentralRatio.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Noncentral/NoncentralDistributionTests.swift"
+  },
+  {
+    "group": "Noncentral",
+    "title": "學生化全距分配",
+    "api": "TestStatisticDistribution.studentizedRange",
+    "parameters": "組數 k ≥ 2，ν > 0 或正無窮，[0, ∞)",
+    "source": "Sources/StatSwiftDistributions/Noncentral/StudentizedRange.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Noncentral/StudentizedRangeTests.swift"
+  },
+  {
+    "group": "Noncentral",
+    "title": "有限樣本單側 Kolmogorov–Smirnov 分配",
+    "api": "TestStatisticDistribution.kolmogorovSmirnovOneSided",
+    "parameters": "1 ≤ n ≤ 100,000，未乘 √n 的 D⁺ 或 D⁻，[0, 1]",
+    "source": "Sources/StatSwiftDistributions/Noncentral/FiniteKS.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Noncentral/FiniteKSTests.swift"
+  },
+  {
+    "group": "Noncentral",
+    "title": "有限樣本雙側 Kolmogorov–Smirnov 分配",
+    "api": "TestStatisticDistribution.kolmogorovSmirnovTwoSided",
+    "parameters": "1 ≤ n ≤ 512，未乘 √n 的 D，[1/(2n), 1]",
+    "source": "Sources/StatSwiftDistributions/Noncentral/FiniteKS.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Noncentral/FiniteKSTests.swift"
+  },
+  {
+    "group": "Noncentral",
+    "title": "Cramér–von Mises 極限分配",
+    "api": "TestStatisticDistribution.cramerVonMisesLimit",
+    "parameters": "虛無分配完全指定，統計量 W²，[0, ∞)",
+    "source": "Sources/StatSwiftDistributions/Noncentral/BridgeStatistic.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Noncentral/BridgeStatisticTests.swift"
+  },
+  {
+    "group": "Noncentral",
+    "title": "Anderson–Darling 極限分配",
+    "api": "TestStatisticDistribution.andersonDarlingLimit",
+    "parameters": "虛無分配完全指定，統計量 A²，[0, ∞)",
+    "source": "Sources/StatSwiftDistributions/Noncentral/BridgeStatistic.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Noncentral/BridgeStatisticTests.swift"
+  },
+  {
+    "group": "Noncentral",
+    "title": "Kuiper 極限分配",
+    "api": "TestStatisticDistribution.kuiperLimit",
+    "parameters": "統計量 √n (D⁺ + D⁻)，[0, ∞)",
+    "source": "Sources/StatSwiftDistributions/Noncentral/BridgeStatistic.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Noncentral/BridgeStatisticTests.swift"
+  },
+  {
+    "group": "Noncentral",
+    "title": "Watson U² 極限分配",
+    "api": "TestStatisticDistribution.watsonU2Limit",
+    "parameters": "扣除平均差後的平方積分，[0, ∞)",
+    "source": "Sources/StatSwiftDistributions/Noncentral/BridgeStatistic.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Noncentral/BridgeStatisticTests.swift"
+  },
+  {
+    "group": "Noncentral",
+    "title": "Pearson 樣本相關係數分配",
+    "api": "TestStatisticDistribution.pearsonCorrelation",
+    "parameters": "二元常態，n ≥ 3，母體相關 −1 < ρ < 1，[−1, 1]",
+    "source": "Sources/StatSwiftDistributions/Noncentral/SampleCorrelation.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Noncentral/CorrelationDistributionTests.swift"
+  },
+  {
+    "group": "Noncentral",
+    "title": "樣本複相關係數平方分配",
+    "api": "TestStatisticDistribution.multipleRSquared",
+    "parameters": "隨機預測變數 k ≥ 1，n ≥ k + 2，母體 R² ∈ [0, 1)，[0, 1]",
+    "source": "Sources/StatSwiftDistributions/Noncentral/SampleRSquared.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Noncentral/CorrelationDistributionTests.swift"
+  },
+  {
+    "group": "Composite",
+    "title": "連續有限混合分配",
+    "api": "ContinuousMixture.init(components:weights:)",
+    "parameters": "異質連續成分的非負相對權重或 logWeights，支撐集為正權重成分的聯集",
+    "source": "Sources/StatSwiftDistributions/Composite/FiniteMixtures.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Composite/MixtureTests.swift"
+  },
+  {
+    "group": "Composite",
+    "title": "整數有限混合分配",
+    "api": "IntegerMixture.init(components:weights:)",
+    "parameters": "異質整數成分的非負相對權重或 logWeights，支撐集可含負數與間隔",
+    "source": "Sources/StatSwiftDistributions/Composite/FiniteMixtures.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Composite/MixtureTests.swift"
+  },
+  {
+    "group": "Composite",
+    "title": "原子與連續混合分配",
+    "api": "MixedDistribution.init(components:weights:)",
+    "parameters": "原子、連續與混合成分的加權聯集，單一原子可用 MixedDistribution.spikeAndSlab",
+    "source": "Sources/StatSwiftDistributions/Composite/MixedDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Composite/MixtureTests.swift"
+  },
+  {
+    "group": "Composite",
+    "title": "區間截斷連續分配",
+    "api": "TruncatedContinuous.init(_:lower:upper:)",
+    "parameters": "給定 a ≤ X ≤ b，要求 a < b 且區間機率為正，允許單側無界",
+    "source": "Sources/StatSwiftDistributions/Composite/TruncatedContinuous.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Composite/TruncationTests.swift"
+  },
+  {
+    "group": "Composite",
+    "title": "區間截斷整數分配",
+    "api": "TruncatedInteger.init(_:lower:upper:)",
+    "parameters": "保留含兩端的整數區間，nil 表示該側無限制，保留率須為正",
+    "source": "Sources/StatSwiftDistributions/Composite/TruncatedInteger.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Composite/TruncationTests.swift"
+  },
+  {
+    "group": "Composite",
+    "title": "設限連續分配",
+    "api": "CensoredContinuous.init(_:lower:upper:)",
+    "parameters": "Y = min(max(X,a),b)，內部為原連續密度，有限界限可含原子",
+    "source": "Sources/StatSwiftDistributions/Composite/Censored.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Composite/TruncationTests.swift"
+  },
+  {
+    "group": "Composite",
+    "title": "設限整數分配",
+    "api": "CensoredInteger.init(_:lower:upper:)",
+    "parameters": "Y = min(max(X,a),b)，整數端點集中對應含等號的尾機率，nil 省略單側",
+    "source": "Sources/StatSwiftDistributions/Composite/Censored.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Composite/TruncationTests.swift"
+  },
+  {
+    "group": "Composite",
+    "title": "零膨脹計數分配",
+    "api": "ZeroModifiedCount.zeroInflated",
+    "parameters": "額外零權重 w ∈ [0,1]，其餘從非負整數原分配抽取",
+    "source": "Sources/StatSwiftDistributions/Composite/ZeroModifiedCount.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Composite/TransformationTests.swift"
+  },
+  {
+    "group": "Composite",
+    "title": "門檻計數分配",
+    "api": "ZeroModifiedCount.hurdle",
+    "parameters": "總零機率 w ∈ [0,1]，其餘取非負整數分配條件於 X > 0",
+    "source": "Sources/StatSwiftDistributions/Composite/ZeroModifiedCount.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Composite/TransformationTests.swift"
+  },
+  {
+    "group": "Composite",
+    "title": "仿射連續分配",
+    "api": "AffineContinuous.init(_:location:scale:)",
+    "parameters": "位置與非零尺度均有限，原支撐集經 y = location + scale × x 映射",
+    "source": "Sources/StatSwiftDistributions/Composite/Affine.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Composite/TransformationTests.swift"
+  },
+  {
+    "group": "Composite",
+    "title": "仿射整數分配",
+    "api": "AffineInteger.init(_:location:scale:)",
+    "parameters": "整數位置與非零整數尺度，支撐集為變換後的整數格點",
+    "source": "Sources/StatSwiftDistributions/Composite/Affine.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Composite/TransformationTests.swift"
+  },
+  {
+    "group": "Composite",
+    "title": "連續次序統計量分配",
+    "api": "ContinuousOrderStatistic.init(_:rank:sampleSize:)",
+    "parameters": "n 次獨立同分配樣本的第 k 小值，1 ≤ k ≤ n，沿用原支撐集",
+    "source": "Sources/StatSwiftDistributions/Composite/OrderStatistics.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Composite/OrderStatisticTests.swift"
+  },
+  {
+    "group": "Composite",
+    "title": "整數次序統計量分配",
+    "api": "IntegerOrderStatistic.init(_:rank:sampleSize:)",
+    "parameters": "第 k 小整數值，同值各佔一個名次，1 ≤ k ≤ n，沿用原支撐集",
+    "source": "Sources/StatSwiftDistributions/Composite/OrderStatistics.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Composite/OrderStatisticTests.swift"
+  },
+  {
+    "group": "Composite",
+    "title": "獨立連續變數最小值分配",
+    "api": "ContinuousExtremum.init(minimumOf:)",
+    "parameters": "非空獨立成分，可異質，支撐集上下端分別取各自最小值",
+    "source": "Sources/StatSwiftDistributions/Composite/IndependentExtrema.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Composite/OrderStatisticTests.swift"
+  },
+  {
+    "group": "Composite",
+    "title": "獨立連續變數最大值分配",
+    "api": "ContinuousExtremum.init(maximumOf:)",
+    "parameters": "非空獨立成分，可異質，支撐集上下端分別取各自最大值",
+    "source": "Sources/StatSwiftDistributions/Composite/IndependentExtrema.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Composite/OrderStatisticTests.swift"
+  },
+  {
+    "group": "Composite",
+    "title": "獨立整數變數最小值分配",
+    "api": "IntegerExtremum.init(minimumOf:)",
+    "parameters": "非空獨立整數成分，所有可能的最小值，同值質量只計一次",
+    "source": "Sources/StatSwiftDistributions/Composite/IndependentExtrema.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Composite/OrderStatisticTests.swift"
+  },
+  {
+    "group": "Composite",
+    "title": "獨立整數變數最大值分配",
+    "api": "IntegerExtremum.init(maximumOf:)",
+    "parameters": "非空獨立整數成分，所有可能的最大值，同值質量只計一次",
+    "source": "Sources/StatSwiftDistributions/Composite/IndependentExtrema.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Composite/OrderStatisticTests.swift"
+  }
+]
