@@ -37,8 +37,10 @@ enum StatisticIntegral {
         return a + b
     }
 
+    enum Domain { case both, symmetric, upper, lower }
+
     static func logIntegral(
-        center: Double, width: Double, tolerance: Double = 2e-13, symmetric: Bool = false,
+        center: Double, width: Double, tolerance: Double = 2e-13, domain: Domain = .both,
         logFunction: (Double) throws -> Double
     ) throws -> Double {
         let peak = try logFunction(center)
@@ -68,8 +70,12 @@ enum StatisticIntegral {
             }
             throw ProbabilityError.didNotConverge("無窮區間積分")
         }
-        let right = try side(1)
-        return try peak + (symmetric ? right + log(2.0) : ProbabilityMath.logAdd(right, side(-1)))
+        switch domain {
+        case .both: return try peak + ProbabilityMath.logAdd(side(1), side(-1))
+        case .symmetric: return try peak + side(1) + log(2.0)
+        case .upper: return try peak + side(1)
+        case .lower: return try peak + side(-1)
+        }
     }
 }
 

@@ -1,6 +1,6 @@
 import Foundation
 
-/// 檢定統計量在虛無假設下的分配。
+/// 常用檢定統計量及樣本相關係數的分配。
 public enum TestStatisticDistribution: ContinuousLaw, Equatable {
     /// 獨立標準常態樣本的全距除以獨立的 √(V/ν)。自由度為正無窮時分母固定為 1。
     case studentizedRange(groups: Int, degreesOfFreedom: Double)
@@ -19,6 +19,11 @@ public enum TestStatisticDistribution: ContinuousLaw, Equatable {
     /// Watson U² 的極限分配，採扣除平均差後的平方積分。
     case watsonU2Limit
 
+    /// 二元常態母體下，n 組獨立觀測的 Pearson 樣本相關係數。
+    case pearsonCorrelation(sampleSize: Int, populationCorrelation: Double = 0)
+    /// 多元常態隨機預測變數模型的樣本 R²，預測變數個數不含截距。
+    case multipleRSquared(sampleSize: Int, predictors: Int, populationRSquared: Double = 0)
+
     private func model() throws -> any ContinuousLaw {
         switch self {
         case let .studentizedRange(k, df): return try StudentizedRange(k, df)
@@ -28,6 +33,8 @@ public enum TestStatisticDistribution: ContinuousLaw, Equatable {
         case .andersonDarlingLimit: return BridgeStatistic.andersonDarling
         case .kuiperLimit: return BridgeStatistic.kuiper
         case .watsonU2Limit: return BridgeStatistic.watson
+        case let .pearsonCorrelation(n, rho): return try SampleCorrelation(n, rho)
+        case let .multipleRSquared(n, k, rho2): return try SampleRSquared(n, k, rho2)
         }
     }
 

@@ -51,7 +51,7 @@ struct NoncentralRatio {
     /// 貝他核 H = x^A (1−x)^B / B(A,B) 滿足 H ≤ A I 與 H ≤ B (1−I)。
     /// I(A+1,B) = I(A,B) − H/A，故內層上尾的相鄰比至多為 1+B/A。
     private func mixture(_ u: Double, _ v: Double, density: Bool) throws -> (Double, Double) {
-        let left = try RatioPoisson(leftRate), right = try RatioPoisson(rightRate)
+        let left = try NoncentralMixingWeights(leftRate), right = try NoncentralMixingWeights(rightRate)
         let x = exp(u), y = exp(v)
         var remaining = 2_000_000
         return try right.sum(bound: density ? a + leftRate : 1) { k in
@@ -83,7 +83,7 @@ struct NoncentralRatio {
         if fisher { return try fisherMoments() }
         // 條件於 H = J + K 時，J 為二項分配。取較小的均值計算偏差，避免在 1 附近相消。
         let rate = leftRate + rightRate
-        let mix = try RatioPoisson(rate)
+        let mix = try NoncentralMixingWeights(rate)
         let p = rate == 0 ? 0 : leftRate / rate
         let q = rate == 0 ? 1 : rightRate / rate
         let reverse = a + leftRate > b + rightRate
@@ -105,7 +105,7 @@ struct NoncentralRatio {
     private func fisherMoments() throws -> DistributionMoments {
         guard b > 1 else { return try .init(nil, nil) }
         let meanX = 1 + leftRate / a, varianceX = (1 + 2 * (leftRate / a)) / a
-        let mix = try RatioPoisson(rightRate)
+        let mix = try NoncentralMixingWeights(rightRate)
         func conditionalMean(_ k: Double) -> Double { meanX * (b / (b - 1 + k)) }
         let mean = try mix.expectation(bound: conditionalMean(0), conditionalMean)
         guard b > 2 else { return try .init(mean, nil) }
@@ -131,17 +131,42 @@ struct NoncentralRatio {
     }
 }
 
-private struct RatioPoisson {
-    let rate, logRate: Double
+/// 非中央卡方比值以卜瓦松變數混合，隨機預測變數的 R² 則以負二項變數混合。
+struct NoncentralMixingWeights {
+    private let rate, logRate: Double
+    private let shape: Double?
 
     init(_ rate: Double) throws {
         guard rate < 100_000 else { throw ProbabilityError.didNotConverge("非中央分配卜瓦松級數") }
         self.rate = rate
         logRate = log(rate)
+        shape = nil
+    }
+
+    init(shape: Double, failureProbability p: Double) throws {
+        // 形狀至少為 1 時負二項機率的相鄰比不遞增。
+        guard shape >= 1, p >= 0, p < 1 else { throw ProbabilityError.invalidParameter("負二項混合參數") }
+        guard (shape - 1) * p / (1 - p) < 100_000 else { throw ProbabilityError.didNotConverge("R² 負二項級數") }
+        rate = p
+        logRate = log(p)
+        self.shape = shape
+    }
+
+    private func logMass(_ j: Double) -> Double {
+        if let shape {
+            if j == 0 { return shape * log1p(-rate) }
+            return ProbabilityMath.betaFront(j, shape, logX: logRate, logY: log1p(-rate)) - log(j)
+        }
+        return j == 0 ? -rate : ProbabilityMath.gammaFront(j, z: rate, logZ: logRate) - log(j)
+    }
+
+    private func nextRatio(_ j: Double) -> Double {
+        if let shape { return rate * ((shape + j) / (j + 1)) }
+        return rate / (j + 1)
     }
 
     /// 回呼提供兩個對數值和各自的相鄰比上界。每個上界在後續項中皆不遞增。
-    /// 除了相鄰比，亦可用各項的共同上界乘上卜瓦松剩餘質量。
+    /// 除了相鄰比，亦可用各項的共同上界乘上剩餘混合質量。
     func sum(
         bound: Double,
         _ term: (Double) throws -> ((Double, Double), (Double, Double))
@@ -154,10 +179,10 @@ private struct RatioPoisson {
             let ((a, b), (r, s)) = try term(j)
             guard a.isFinite && b.isFinite else { throw ProbabilityError.numerical("非中央貝他混合項") }
             if rate == 0 { return (a, b) }
-            let weight = index == 0 ? -rate : ProbabilityMath.gammaFront(j, z: rate, logZ: logRate) - log(j)
+            let weight = logMass(j)
             first = ProbabilityMath.logAdd(first, weight + a)
             second = ProbabilityMath.logAdd(second, weight + b)
-            let ratio = rate / (j + 1)
+            let ratio = nextRatio(j)
             if ratio >= 1 { continue }
             if logBound + weight + log(ratio) - log1p(-ratio) < min(first, second) - 38 { return (first, second) }
             func negligible(_ value: Double, _ sum: Double, _ factor: Double) -> Bool {
@@ -166,7 +191,7 @@ private struct RatioPoisson {
             }
             if negligible(a, first, r) && negligible(b, second, s) { return (first, second) }
         }
-        throw ProbabilityError.didNotConverge("非中央分配卜瓦松級數")
+        throw ProbabilityError.didNotConverge("卡方比值的混合級數")
     }
 
     /// 動差使用非負的條件期望。以其上界限制尚未計入的總量。
@@ -177,9 +202,9 @@ private struct RatioPoisson {
         for index in 0..<100_000 {
             if index & 1023 == 0 { try Task.checkCancellation() }
             let j = Double(index)
-            let weight = index == 0 ? -rate : ProbabilityMath.gammaFront(j, z: rate, logZ: logRate) - log(j)
+            let weight = logMass(j)
             result.add(exp(weight) * value(j))
-            let ratio = rate / (j + 1)
+            let ratio = nextRatio(j)
             if ratio < 1 && weight + log(ratio) - log1p(-ratio) + log(bound) < log(result.value) - 38 {
                 return result.value
             }
