@@ -192,7 +192,7 @@ private struct NormalRange {
         }
         let width = 1 / sqrt(2 + (k - 2) * curvature(w))
         let integral = try StatisticIntegral.logIntegral(
-            center: 0, width: width, tolerance: 8e-13, symmetric: true
+            center: 0, width: width, tolerance: 8e-13, domain: .symmetric
         ) { t in
             try -t * t + (k - 2) * gap(t, w, logW)
         }

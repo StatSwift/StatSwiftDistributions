@@ -15,6 +15,7 @@ enum StatisticQuantile {
         func observation(_ u: Double) -> Double {
             if lower == -.infinity { return max(-largest, min(largest, sinh(u))) }
             if upper == .infinity { return min(largest, exp(u)) }
+            if lower == -1 && upper == 1 { return tanh(0.5 * u) }
             let odds = exp(-abs(u))
             let distance = (upper - lower) * odds / (1 + odds)
             return u < 0 ? lower + distance : upper - distance
