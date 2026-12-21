@@ -30,7 +30,11 @@ extension ContinuousDistribution {
             return try .fromLog(-a * M.logRatio(x,m), upper: true)
         case .uniform(let l,let r):
             let a = x - l, b = r - x
-            return try .fromLog(log(min(a,b)) - log(r - l), upper: a > b)
+            // 先除再取對數，在區間中點保留 1/2。極小尾端才用對數差避開下溢。
+            let distance = min(a,b), width = r-l
+            let ratio = distance/width
+            let tail = ratio >= Double.leastNormalMagnitude ? log(ratio) : log(distance)-log(width)
+            return try .fromLog(tail, upper: a > b)
         case .exponential(let r):
             return r * x == 0 ? try .fromLog(log(r) + log(x)) : try .fromLog(-r * x, upper: true)
         case .weibull(let a,let s):

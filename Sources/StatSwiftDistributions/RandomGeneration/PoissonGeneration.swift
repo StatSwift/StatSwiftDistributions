@@ -30,7 +30,7 @@ extension SimulationRNG {
             }
             throw RandomGenerationError.attemptLimitExceeded(maxAttempts)
         case .inversion:
-            return try poissonByInversion(rate, maxAttempts)
+            return try PoissonInversionTable(rate:rate,maximumTerms:maxAttempts).sample(using:&self)
         case .automatic, .atkinson, .atkinsonConservative:
             guard rate >= 30 else { throw SimulationError.invalidRate }
             return try atkinsonPoisson(rate, interpolated: method == .atkinson, maxAttempts)
@@ -84,8 +84,26 @@ extension SimulationRNG {
         return -deviance - 0.5 * log(2 * .pi * n) - correction
     }
 
-    /// 習題 2.12。從眾數向兩側遞推相對質量，兩側剩餘總量都小於一個均勻格點的解析度才截斷。
-    private mutating func poissonByInversion(_ rate: Double, _ limit: Int) throws -> Int {
+}
+
+/// 同一個率可重複使用的卜瓦松反演表。只保存當前均勻亂數解析度所需的支撐範圍。
+/// 完整分配的尾端與分位數請使用 CountDistribution.poisson。
+public struct PoissonInversionTable: Sendable {
+    public let rate: Double
+    public let retainedRange: ClosedRange<Int>
+    private let sampler: DiscreteSampler?
+
+    /// 從眾數往兩側遞推相對質量，以幾何和分別限制兩側的剩餘質量。
+    public init(rate: Double, maximumTerms limit: Int = 100_000) throws {
+        guard rate.isFinite && rate >= 0 else { throw SimulationError.invalidRate }
+        guard rate <= 0x1p52 else { throw RandomGenerationError.unsupportedMagnitude }
+        try RandomMath.checkAttempts(limit)
+        self.rate = rate
+        guard rate > 0 else {
+            retainedRange = 0...0
+            sampler = nil
+            return
+        }
         let mode = Int(rate)
         var weights = [1.0]
         var i = mode, w = 1.0
@@ -108,6 +126,13 @@ extension SimulationRNG {
             weights.append(w)
             k += 1
         }
-        return try i + DiscreteSampler(weights: weights).sample(using: &self)
+        retainedRange = i...k
+        sampler = try DiscreteSampler(weights: weights)
+    }
+
+    /// 正率每次恰好消耗一個均勻亂數。零率固定回傳零，不改變亂數狀態。
+    public func sample(using rng: inout SimulationRNG) -> Int {
+        guard let sampler else { return 0 }
+        return retainedRange.lowerBound + sampler.sample(using:&rng)
     }
 }

@@ -33,6 +33,19 @@ print(probability, logLikelihood)
 
 ## 分配介面
 
+[教材方法卡](docs/cards)整理常用分配的定義、支撐集和可重現的數值對照。相同率的卜瓦松計數可先建立[反演表](docs/cards/poisson-inversion-table.md)，把重複建表改為一次準備、多次二分搜尋。
+
+```swift
+import StatSwiftDistributions
+
+let table = try PoissonInversionTable(rate: 18.69)
+var rng = SimulationRNG(seed: 566)
+let sample = (0..<13).map { _ in table.sample(using: &rng) }
+print(sample)
+```
+
+由套件根目錄執行 `swift run --package-path Validation -c release PoissonComparison` 可在自己的電腦比較。每輪 65,000 筆，共 12 輪交錯順序，初始準備計入總時間。測試逐一比較輸出、下一個亂數、平均和變異數。量測資料的每一列分別記錄時間、種子、抽樣筆數和平均的蒙地卡羅標準誤。重播同一條路徑不會增加有效樣本數。計算完整尾端機率仍應使用 `CountDistribution.poisson`。
+
 - `ContinuousLaw` 提供 `density(at:)` 與 `logDensity(at:)`。基礎型別 `ContinuousDistribution` 包含常態、伽瑪、貝他、Student t、F、逆伽瑪、中央與非中央卡方、Pareto、均勻、指數、Weibull、對數常態、邏輯斯、柯西和 Laplace。
 - `IntegerLaw` 提供 `probability(of:)` 與 `logProbability(of:)`。基礎型別 `CountDistribution` 包含二項、卜瓦松、負二項與超幾何。
 - 一維分配都能查詢 `cdf`、`tails(at:)`、`quantile`、`moments`，依同一分配計算獨立觀測的 `logLikelihood`，或用 `sample(using:)` 抽樣。下尾包含指定值，上尾為嚴格大於。可直接傳入上尾機率，避免低於機器精度時被 1 減掉。對數尾機率在一般機率已下溢時仍可能有限。
