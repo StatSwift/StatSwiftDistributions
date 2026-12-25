@@ -167,7 +167,7 @@
     "group": "Base",
     "title": "多元常態",
     "api": "EllipticalDistribution.normal",
-    "parameters": "平均向量 μ 與正定共變異數矩陣 Σ，實數向量",
+    "parameters": "平均向量 μ 與正定共變異數矩陣 Σ，實數向量。`rectangleProbability` 可算矩形機率",
     "source": "Sources/StatSwiftDistributions/Multivariate/EllipticalDistribution.swift",
     "test": "Tests/StatSwiftDistributionsTests/VectorDistributionTests.swift",
     "bookCard": "01a291b1-a264-770b-85af-4db48b661e72"
@@ -176,7 +176,7 @@
     "group": "Base",
     "title": "多元 t",
     "api": "EllipticalDistribution.studentT",
-    "parameters": "自由度 ν > 0、位置向量 μ 與正定尺度矩陣 S，實數向量",
+    "parameters": "自由度 ν > 0、位置向量 μ 與正定尺度矩陣 S，實數向量。`rectangleProbability` 可算矩形機率",
     "source": "Sources/StatSwiftDistributions/Multivariate/EllipticalDistribution.swift",
     "test": "Tests/StatSwiftDistributionsTests/VectorDistributionTests.swift",
     "bookCard": "01a291b1-a264-770e-a36f-80ec29b20cde"
