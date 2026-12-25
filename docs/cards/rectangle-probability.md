@@ -63,7 +63,7 @@ let r = try law.rectangleProbability(
 print(r.value, r.errorEstimate, r.converged)   // 三個相關檢定同時不拒絕的機率
 ```
 
-同樣的種子與參數得到同樣的結果。預設絕對容許差為 10⁻⁵，求值上限為 5,000,000 次。二十維約需一秒至數秒。機率很小時請設定 `relativeTolerance`，否則絕對容許差可能大於機率本身。
+同樣的種子與參數得到同樣的結果。預設絕對容許差為 10⁻⁵，求值上限為 5,000,000 次。二十維可能需要數秒，或在上限內達不到容許差。機率很小時請設定 `relativeTolerance`，否則絕對容許差可能大於機率本身。
 
 維度不符、下界大於上界或界限為 NaN 時擲出 `ProbabilityError.invalidObservation`。矩陣不正定時，建立分配就會擲出 `ProbabilityError.invalidParameter`。
 
