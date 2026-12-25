@@ -3,7 +3,7 @@ import Foundation
 /// 以對數傳入的平滑正值函數在全實數上的積分，用於峰值位置沒有簡單公式的混合積分。
 ///
 /// 兩端快速衰減的解析函數適合梯形法。步幅減半時，相對誤差約成為原本的平方，
-/// 因此前後兩次相差 d 時，以 d² 估計較細一次的誤差。
+/// 所以前後兩次的差是較細一次誤差的保守估計。
 enum PeakIntegral {
     struct Peak {
         let position, height, width: Double
@@ -54,6 +54,8 @@ enum PeakIntegral {
         let first = anchor - min(peak.position, centers.min() ?? peak.position)
         var h = min(peak.width, resolution) / 2
         var evaluations = 0
+        // 峰值的對數很大時，指數的捨入誤差決定能達到的解析度。
+        let accuracy = max(1e-11, 64 * peak.height.ulp)
 
         /// 加總 anchor ± (offset + k·stride)，直到通過所有峰值且尾端可忽略。
         func side(_ sign: Double, offset: Double, stride: Double, beyond: Double) throws -> Double {
@@ -81,7 +83,7 @@ enum PeakIntegral {
             let change = abs(middle - sum) / (middle + sum)
             sum += middle
             h /= 2
-            if change < 1e-8 { return peak.height + log(h) + log(sum) }
+            if change < accuracy { return peak.height + log(h) + log(sum) }
         }
         throw ProbabilityError.didNotConverge("梯形積分")
     }
