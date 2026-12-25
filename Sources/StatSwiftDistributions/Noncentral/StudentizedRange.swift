@@ -140,19 +140,6 @@ private struct NormalRange {
         return w * exp(-0.125 * w * w - ProbabilityMath.halfLogTwoPi) / erf(w / sqrt(8))
     }
 
-    /// 寬度極小時直接展開常態密度的積分，避免相近的兩個常態尾機率相減。
-    private func gap(_ midpoint: Double, _ w: Double, _ logW: Double) throws -> Double {
-        let z = abs(midpoint)
-        if w * (1 + z) < 0.002 {
-            let zz = z * z, ww = w * w
-            let term = (zz - 1) / 24 + ww * (zz * zz - 6 * zz + 3) / 1_920
-            return logW - 0.5 * zz - ProbabilityMath.halfLogTwoPi + log1p(ww * term)
-        }
-        let first = try ProbabilityMath.normalTails(z - w / 2).logUpper
-        let last = try ProbabilityMath.normalTails(z + w / 2).logUpper
-        return first + RandomMath.logComplement(last - first)
-    }
-
     /// 以最小值 z 為條件。上尾直接對「其餘至少一個超過 z+w」積分。
     private func conditional(_ logW: Double, _ target: Target) throws -> Double {
         if target == .density { return try density(logW) }
@@ -170,7 +157,7 @@ private struct NormalRange {
         let width = !upper && w < location ? 1 / sqrt(1 + (k - 1) * curvature(w)) : min(1, 2 / location)
         let integral = try StatisticIntegral.logIntegral(center: center, width: width, tolerance: 8e-13) { z in
             let front = -0.5 * z * z - ProbabilityMath.halfLogTwoPi
-            if !upper { return try front + (k - 1) * gap(z + w / 2, w, logW) }
+            if !upper { return try front + (k - 1) * ProbabilityMath.normalInterval(z + w / 2, w, logW) }
             let first = try ProbabilityMath.normalTails(z).logUpper
             let ratio = try min(0, ProbabilityMath.normalTails(z + w).logUpper - first)
             let exceed = ratio + logOthers < -40
@@ -194,7 +181,7 @@ private struct NormalRange {
         let integral = try StatisticIntegral.logIntegral(
             center: 0, width: width, tolerance: 8e-13, domain: .symmetric
         ) { t in
-            try -t * t + (k - 2) * gap(t, w, logW)
+            try -t * t + (k - 2) * ProbabilityMath.normalInterval(t, w, logW)
         }
         return log(k) + log(k - 1) - log(2 * Double.pi) - factor + integral
     }

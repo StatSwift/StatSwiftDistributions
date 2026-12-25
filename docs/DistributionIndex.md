@@ -1,6 +1,6 @@
 # 分配索引
 
-共 237 個具名分配入口與 17 種組合方式。按公開 Swift 入口計數。部分分配互為特例，中央與非中央卡方共用一個入口。請用中文名稱或 Swift 型別搜尋。各節附參數慣例、數值限制與可重現測試。
+共 239 個具名分配入口與 17 種組合方式。按公開 Swift 入口計數。部分分配互為特例，中央與非中央卡方共用一個入口。請用中文名稱或 Swift 型別搜尋。各節附參數慣例、數值限制與可重現測試。
 
 以 [JSON](distributions.json) 保存對照。書卡連到 Robert 與 Casella 附錄 A 的分配族，同一張卡可涵蓋單變量和多變量特例。
 
@@ -11,7 +11,7 @@
 | [實軸、有限區間與圓形](#group-real) | 48 | [說明](Real.md) |
 | [整數、次序與等候時間](#group-discrete) | 58 | [說明](Discrete.md) |
 | [向量、矩陣、聯合計數與排名](#group-vectors) | 51 | [說明](Vectors.md) |
-| [非中央分配與檢定統計量](#group-noncentral) | 14 | [說明](Noncentral.md) |
+| [非中央分配與檢定統計量](#group-noncentral) | 16 | [說明](Noncentral.md) |
 | [混合、截斷、設限與其餘組合](#group-composite) | 17 | [說明](Composite.md) |
 
 <a id="group-base"></a>
@@ -296,6 +296,8 @@
 | 雙非中央 F 分配 | [`NoncentralDistribution.doublyNoncentralF`](../Sources/StatSwiftDistributions/Noncentral/NoncentralRatio.swift) | 分子與分母自由度皆正，各有非負非中央參數，[0, ∞) | [測試](../Tests/StatSwiftDistributionsTests/Noncentral/NoncentralDistributionTests.swift) |
 | 雙非中央貝他分配 | [`NoncentralDistribution.doublyNoncentralBeta`](../Sources/StatSwiftDistributions/Noncentral/NoncentralRatio.swift) | 形狀 α、β > 0，兩個卡方各有非負非中央參數，[0, 1] | [測試](../Tests/StatSwiftDistributionsTests/Noncentral/NoncentralDistributionTests.swift) |
 | 學生化全距分配 | [`TestStatisticDistribution.studentizedRange`](../Sources/StatSwiftDistributions/Noncentral/StudentizedRange.swift) | 組數 k ≥ 2，ν > 0 或正無窮，[0, ∞) | [測試](../Tests/StatSwiftDistributionsTests/Noncentral/StudentizedRangeTests.swift) |
+| 多對一比較的最大 t 統計量（Dunnett 單尾） | [`TestStatisticDistribution.dunnettOneSided`](../Sources/StatSwiftDistributions/Noncentral/Dunnett.swift) | −1 &lt; λᵢ &lt; 1，相關係數 λᵢλⱼ，ν > 0 或正無窮，實數全域 | [測試](../Tests/StatSwiftDistributionsTests/Noncentral/DunnettTests.swift) |
+| 多對一比較的最大絕對 t 統計量（Dunnett 雙尾），含學生化最大模數 | [`TestStatisticDistribution.dunnettTwoSided`](../Sources/StatSwiftDistributions/Noncentral/Dunnett.swift) | −1 &lt; λᵢ &lt; 1，相關係數 λᵢλⱼ，ν > 0 或正無窮，[0, ∞) | [測試](../Tests/StatSwiftDistributionsTests/Noncentral/DunnettTests.swift) |
 | 有限樣本單側 Kolmogorov–Smirnov 分配 | [`TestStatisticDistribution.kolmogorovSmirnovOneSided`](../Sources/StatSwiftDistributions/Noncentral/FiniteKS.swift) | 1 ≤ n ≤ 100,000，未乘 √n 的 D⁺ 或 D⁻，[0, 1] | [測試](../Tests/StatSwiftDistributionsTests/Noncentral/FiniteKSTests.swift) |
 | 有限樣本雙側 Kolmogorov–Smirnov 分配 | [`TestStatisticDistribution.kolmogorovSmirnovTwoSided`](../Sources/StatSwiftDistributions/Noncentral/FiniteKS.swift) | 1 ≤ n ≤ 512，未乘 √n 的 D，[1/(2n), 1] | [測試](../Tests/StatSwiftDistributionsTests/Noncentral/FiniteKSTests.swift) |
 | Cramér–von Mises 極限分配 | [`TestStatisticDistribution.cramerVonMisesLimit`](../Sources/StatSwiftDistributions/Noncentral/BridgeStatistic.swift) | 虛無分配完全指定，統計量 W²，[0, ∞) | [測試](../Tests/StatSwiftDistributionsTests/Noncentral/BridgeStatisticTests.swift) |

@@ -42,6 +42,8 @@ let draws = try tukey.sample(count: 100, using: &rng)
 | 建構器 | 參數和定義 | 支撐集 |
 | --- | --- | --- |
 | `.studentizedRange(groups:degreesOfFreedom:)` | k ≥ 2 個獨立標準常態的全距除以獨立的 √(V/ν)，ν 為正數或正無窮 | [0, ∞) |
+| `.dunnettOneSided(loadings:degreesOfFreedom:)` | 多對一比較的 max Tᵢ，任兩個 t 統計量的相關係數為 λᵢλⱼ，−1 < λᵢ < 1，ν 為正數或正無窮 | 全實數 |
+| `.dunnettTwoSided(loadings:degreesOfFreedom:)` | 同上，取 max \|Tᵢ\|。λ 全為 0 時是學生化最大模數 | [0, ∞) |
 | `.pearsonCorrelation(sampleSize:populationCorrelation:)` | 二元常態樣本相關係數，n ≥ 3，−1 < ρ < 1，預設 ρ = 0 | [−1, 1] |
 | `.multipleRSquared(sampleSize:predictors:populationRSquared:)` | 含截距的隨機預測變數模型，所有變數聯合常態，1 ≤ k ≤ n−2，母體 R² 在 [0, 1)，預設為 0 | [0, 1] |
 | `.kolmogorovSmirnovOneSided(sampleSize:)` | 單一樣本 D⁺ 或 D⁻，1 ≤ n ≤ 100,000 | [0, 1] |
@@ -50,6 +52,12 @@ let draws = try tukey.sample(count: 100, using: &rng)
 ### 學生化全距
 
 組數型別為 `Int`。自由度可為非整數，指定 `.infinity` 時分母固定為 1。兩組時全距等於 √2 倍絕對 t 統計量。其餘情況先給定分母與最小值 z，再計算其他 k−1 個常態都落在 [z,z+w] 內或至少一個超過上界的機率。密度由兩端次序統計量的聯合密度積分。上尾夠遠時，若兩兩交集的相對上界 k(k−1) exp(−w²/12)/2 < exp(−40)/2，直接使用所有有序對的超越機率總和。動差存在條件與 t 相同。超過 64 組時，抽樣以均勻次序統計量的最小值和條件最大值產生全距。詳見 [SciPy 的學生化全距定義](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.studentized_range.html)。
+
+### 多對一比較
+
+`.dunnett(controlSize:treatmentSizes:degreesOfFreedom:twoSided:)` 由各組樣本數算出 λᵢ = √(nᵢ/(nᵢ+n₀))，可處理不等組樣本數。各組樣本數相同時可用 `.dunnett(comparisons:degreesOfFreedom:twoSided:)`，相關係數為 1/2。`.studentizedMaximumModulus(comparisons:degreesOfFreedom:)` 是 λ 全為 0 的雙尾情形。參數化與例子見[方法卡](cards/dunnett-maximum.md)。
+
+給定共用常態 Z₀ 與分母 S 後，各統計量獨立。下尾是條件機率的乘積，上尾由各項超越機率的補數乘積計算，密度為逐項密度乘上其餘各項的機率。先對 Z₀ 積分，再對 log S 積分。y > 0 且 (1−ρ)/(1+ρ)·y²/2 > 40 + log k 時，兩兩同時超越的機率可忽略，直接相加各項，ρ 為最大的 |λᵢλⱼ|。只有一個比較時沿用 t 或常態。動差存在條件與 t 相同。自由度為正無窮且單尾觀測值小於 −10⁶ 時回報數值錯誤。
 
 ### 樣本相關係數
 
@@ -78,5 +86,6 @@ W² 與 A² 是獨立一自由度卡方的加權和，權重依序是 1/(πj)² 
 
 - 不完全貝他、不完全伽瑪及對數伽瑪的形狀參數須為正。沿用套件的連分數或級數，常態尾使用互補誤差函數與漸近展開。混合分配以相鄰項比值或剩餘權重估計誤差，兩尾均達相對門檻 exp(−38) 才停止。每一層上限 100,000 項，雙非中央分配每次求值最多 2,000,000 個貝他核。速率或負二項眾數已達上限時提前回報。抽樣不依賴這些展開。
 - 正值積分先扣除峰值的對數，再用 7/15 點 Gauss–Kronrod 公式估計誤差。每次積分最多 8,192 個子區間，遞迴深度最多 30，無窮區間向每一側至多倍增 96 段。布朗橋級數至多 64 項。分位數先在變換尺度上擴張區間至多 16 次，再用割線法和二分法至多 256 次。
+- 多對一比較採梯形法。先爬升找到峰值並決定步幅，兩端衰減的解析函數在步幅減半後，相對誤差約為原本的平方。前後兩次的相對差小於 10⁻⁸ 才停止，至多減半 20 次。這是誤差估計，不是可證明的誤差界。
 - 超出可表示範圍或無法在上限內收斂時，回報 `ProbabilityError.numerical` 或 `.didNotConverge`。非常大的自由度、非中央參數與極端觀測同時出現時，積分節點或對數可能失去解析度。有限支撐集上非常靠近端點的分位數受相鄰 `Double` 間距限制。
 - 一般建置和測試只需要 Swift。測試資料另以 SciPy、R、mpmath 與已知特例核對。三組學生化全距以殘差平面的極座標積分驗證，雙側 KS 密度使用 [Durbin 矩陣公式](https://www.jstatsoft.org/article/view/v008i18)的高精度微分，布朗橋二次型另以 de Hoog 法反演伽瑪乘積。

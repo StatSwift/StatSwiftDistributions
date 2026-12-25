@@ -1849,6 +1849,22 @@
   },
   {
     "group": "Noncentral",
+    "title": "多對一比較的最大 t 統計量（Dunnett 單尾）",
+    "api": "TestStatisticDistribution.dunnettOneSided",
+    "parameters": "−1 < λᵢ < 1，相關係數 λᵢλⱼ，ν > 0 或正無窮，實數全域",
+    "source": "Sources/StatSwiftDistributions/Noncentral/Dunnett.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Noncentral/DunnettTests.swift"
+  },
+  {
+    "group": "Noncentral",
+    "title": "多對一比較的最大絕對 t 統計量（Dunnett 雙尾），含學生化最大模數",
+    "api": "TestStatisticDistribution.dunnettTwoSided",
+    "parameters": "−1 < λᵢ < 1，相關係數 λᵢλⱼ，ν > 0 或正無窮，[0, ∞)",
+    "source": "Sources/StatSwiftDistributions/Noncentral/Dunnett.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Noncentral/DunnettTests.swift"
+  },
+  {
+    "group": "Noncentral",
     "title": "有限樣本單側 Kolmogorov–Smirnov 分配",
     "api": "TestStatisticDistribution.kolmogorovSmirnovOneSided",
     "parameters": "1 ≤ n ≤ 100,000，未乘 √n 的 D⁺ 或 D⁻，[0, 1]",
