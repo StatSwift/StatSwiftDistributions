@@ -40,7 +40,7 @@ struct RectangleProbabilityTests {
 
     @Test("二、三維的確定性求積，含 R mvtnorm 文件的三維算例")
     func quadrature() throws {
-        let correlation = [[1, 0.6, 1.0 / 3], [0.6, 1, 11.0 / 15], [1.0 / 3, 11.0 / 15, 1]]
+        let correlation: [[Double]] = [[1, 0.6, 1.0 / 3], [0.6, 1, 11.0 / 15], [1.0 / 3, 11.0 / 15, 1]]
         let open = [Double](repeating: -.infinity, count: 3)
         let normal = try law(correlation).rectangleProbability(lower: open, upper: [1, 4, 2])
         #expect(normal.method == .quadrature && normal.converged)
@@ -62,7 +62,7 @@ struct RectangleProbabilityTests {
     @Test("相關為 1/2 的象限機率為 1/(k+1)，三維象限符合反正弦公式")
     func orthants() throws {
         for d in [2, 3, 5, 10] {
-            for df in [nil, 4.0] {
+            for df in [nil, 4.0] as [Double?] {
                 let r = try law(equal(d, 0.5), df).rectangleProbability(
                     lower: [Double](repeating: 0, count: d), upper: [Double](repeating: .infinity, count: d)
                 )
