@@ -1969,6 +1969,14 @@
   },
   {
     "group": "Composite",
+    "title": "Tweedie 複合卜瓦松–伽瑪分配",
+    "api": "TweedieDistribution.init(mean:dispersion:power:)",
+    "parameters": "平均數 μ > 0，離散參數 φ > 0，冪次 1 < p < 2，變異數 φμᵖ，在 0 有原子，其餘為 (0, ∞) 的連續部分",
+    "source": "Sources/StatSwiftDistributions/Composite/Tweedie.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Composite/TweedieTests.swift"
+  },
+  {
+    "group": "Composite",
     "title": "區間截斷連續分配",
     "api": "TruncatedContinuous.init(_:lower:upper:)",
     "parameters": "給定 a ≤ X ≤ b，要求 a < b 且區間機率為正，允許單側無界",

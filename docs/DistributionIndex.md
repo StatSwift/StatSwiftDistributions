@@ -1,6 +1,6 @@
 # 分配索引
 
-共 241 個具名分配入口與 17 種組合方式。按公開 Swift 入口計數。部分分配互為特例，中央與非中央卡方共用一個入口。請用中文名稱或 Swift 型別搜尋。各節附參數慣例、數值限制與可重現測試。
+共 241 個具名分配入口與 18 種組合方式。按公開 Swift 入口計數。部分分配互為特例，中央與非中央卡方共用一個入口。請用中文名稱或 Swift 型別搜尋。各節附參數慣例、數值限制與可重現測試。
 
 以 [JSON](distributions.json) 保存對照。書卡連到 Robert 與 Casella 附錄 A 的分配族，同一張卡可涵蓋單變量和多變量特例。
 
@@ -12,7 +12,7 @@
 | [整數、次序與等候時間](#group-discrete) | 58 | [說明](Discrete.md) |
 | [向量、矩陣、聯合計數與排名](#group-vectors) | 51 | [說明](Vectors.md) |
 | [非中央分配與檢定統計量](#group-noncentral) | 18 | [說明](Noncentral.md) |
-| [混合、截斷、設限與其餘組合](#group-composite) | 17 | [說明](Composite.md) |
+| [混合、截斷、設限與其餘組合](#group-composite) | 18 | [說明](Composite.md) |
 
 <a id="group-base"></a>
 
@@ -320,6 +320,7 @@
 | 連續有限混合分配 | [`ContinuousMixture.init(components:weights:)`](../Sources/StatSwiftDistributions/Composite/FiniteMixtures.swift) | 異質連續成分的非負相對權重或 logWeights，支撐集為正權重成分的聯集 | [測試](../Tests/StatSwiftDistributionsTests/Composite/MixtureTests.swift) |
 | 整數有限混合分配 | [`IntegerMixture.init(components:weights:)`](../Sources/StatSwiftDistributions/Composite/FiniteMixtures.swift) | 異質整數成分的非負相對權重或 logWeights，支撐集可含負數與間隔 | [測試](../Tests/StatSwiftDistributionsTests/Composite/MixtureTests.swift) |
 | 原子與連續混合分配 | [`MixedDistribution.init(components:weights:)`](../Sources/StatSwiftDistributions/Composite/MixedDistribution.swift) | 原子、連續與混合成分的加權聯集，單一原子可用 MixedDistribution.spikeAndSlab | [測試](../Tests/StatSwiftDistributionsTests/Composite/MixtureTests.swift) |
+| Tweedie 複合卜瓦松–伽瑪分配 | [`TweedieDistribution.init(mean:dispersion:power:)`](../Sources/StatSwiftDistributions/Composite/Tweedie.swift) | 平均數 μ > 0，離散參數 φ > 0，冪次 1 &lt; p &lt; 2，變異數 φμᵖ，在 0 有原子，其餘為 (0, ∞) 的連續部分 | [測試](../Tests/StatSwiftDistributionsTests/Composite/TweedieTests.swift) |
 | 區間截斷連續分配 | [`TruncatedContinuous.init(_:lower:upper:)`](../Sources/StatSwiftDistributions/Composite/TruncatedContinuous.swift) | 給定 a ≤ X ≤ b，要求 a &lt; b 且區間機率為正，允許單側無界 | [測試](../Tests/StatSwiftDistributionsTests/Composite/TruncationTests.swift) |
 | 區間截斷整數分配 | [`TruncatedInteger.init(_:lower:upper:)`](../Sources/StatSwiftDistributions/Composite/TruncatedInteger.swift) | 保留含兩端的整數區間，nil 表示該側無限制，保留率須為正 | [測試](../Tests/StatSwiftDistributionsTests/Composite/TruncationTests.swift) |
 | 設限連續分配 | [`CensoredContinuous.init(_:lower:upper:)`](../Sources/StatSwiftDistributions/Composite/Censored.swift) | Y = min(max(X,a),b)，內部為原連續密度，有限界限可含原子 | [測試](../Tests/StatSwiftDistributionsTests/Composite/TruncationTests.swift) |
