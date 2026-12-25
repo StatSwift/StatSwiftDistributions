@@ -1841,6 +1841,22 @@
   },
   {
     "group": "Noncentral",
+    "title": "卡方加權和（常態二次型）",
+    "api": "WeightedChiSquareDistribution.init",
+    "parameters": "權重 wᵢ 可正可負，自由度 νᵢ > 0，非中央參數 δᵢ ≥ 0，常態標準差 σ ≥ 0。權重皆正且 σ = 0 時為 [0, ∞)，皆負時為 (−∞, 0]，其餘為實數全域",
+    "source": "Sources/StatSwiftDistributions/Noncentral/WeightedChiSquare.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Noncentral/QuadraticFormTests.swift"
+  },
+  {
+    "group": "Noncentral",
+    "title": "兩個相關常態的乘積",
+    "api": "ProductNormalDistribution.init",
+    "parameters": "兩個平均數、兩個正標準差，相關係數 −1 < ρ < 1，實數全域，原點密度發散",
+    "source": "Sources/StatSwiftDistributions/Noncentral/ProductNormal.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Noncentral/QuadraticFormTests.swift"
+  },
+  {
+    "group": "Noncentral",
     "title": "學生化全距分配",
     "api": "TestStatisticDistribution.studentizedRange",
     "parameters": "組數 k ≥ 2，ν > 0 或正無窮，[0, ∞)",
