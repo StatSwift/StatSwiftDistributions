@@ -4,6 +4,10 @@ import Foundation
 public enum TestStatisticDistribution: ContinuousLaw, Equatable {
     /// 獨立標準常態樣本的全距除以獨立的 √(V/ν)。自由度為正無窮時分母固定為 1。
     case studentizedRange(groups: Int, degreesOfFreedom: Double)
+    /// 多對一比較的 max Tᵢ（Dunnett 單尾）。任兩個 t 統計量的相關係數為 λᵢλⱼ，−1 < λᵢ < 1。
+    case dunnettOneSided(loadings: [Double], degreesOfFreedom: Double)
+    /// 多對一比較的 max |Tᵢ|（Dunnett 雙尾）。λ 全為 0 時是學生化最大模數。
+    case dunnettTwoSided(loadings: [Double], degreesOfFreedom: Double)
 
     /// 連續、完全指定的虛無分配下，單一樣本的 D⁺ 或 D⁻。不乘以 √n。
     case kolmogorovSmirnovOneSided(sampleSize: Int)
@@ -27,6 +31,8 @@ public enum TestStatisticDistribution: ContinuousLaw, Equatable {
     private func model() throws -> any ContinuousLaw {
         switch self {
         case let .studentizedRange(k, df): return try StudentizedRange(k, df)
+        case let .dunnettOneSided(loadings, df): return try DunnettMaximum(loadings, df, absolute: false)
+        case let .dunnettTwoSided(loadings, df): return try DunnettMaximum(loadings, df, absolute: true)
         case let .kolmogorovSmirnovOneSided(n): return try FiniteKS(n, twoSided: false)
         case let .kolmogorovSmirnovTwoSided(n): return try FiniteKS(n, twoSided: true)
         case .cramerVonMisesLimit: return BridgeStatistic.cramerVonMises
@@ -45,4 +51,34 @@ public enum TestStatisticDistribution: ContinuousLaw, Equatable {
     }
     public func moments() throws -> DistributionMoments { try model().moments() }
     public func sample(using rng: inout SimulationRNG) throws -> Double { try model().sample(using: &rng) }
+}
+
+extension TestStatisticDistribution {
+    /// k 個處理組與對照組的樣本數相同，任兩個統計量的相關係數為 1/2。
+    public static func dunnett(comparisons: Int, degreesOfFreedom: Double, twoSided: Bool = true) -> Self {
+        let loadings = [Double](repeating: 0.5.squareRoot(), count: max(0, comparisons))
+        return twoSided
+            ? .dunnettTwoSided(loadings: loadings, degreesOfFreedom: degreesOfFreedom)
+            : .dunnettOneSided(loadings: loadings, degreesOfFreedom: degreesOfFreedom)
+    }
+
+    /// 變異數相同、樣本數可不等的單因子設計，λᵢ = √(nᵢ/(nᵢ+n₀))。
+    /// 使用合併變異數時，自由度為總樣本數減去組數（含對照組）。
+    public static func dunnett(
+        controlSize: Int, treatmentSizes: [Int], degreesOfFreedom: Double, twoSided: Bool = true
+    ) throws -> Self {
+        guard controlSize > 0, treatmentSizes.allSatisfy({ $0 > 0 }) else {
+            throw ProbabilityError.invalidParameter("多對一比較的各組樣本數")
+        }
+        let control = Double(controlSize)
+        let loadings = treatmentSizes.map { sqrt(Double($0) / (Double($0) + control)) }
+        return twoSided
+            ? .dunnettTwoSided(loadings: loadings, degreesOfFreedom: degreesOfFreedom)
+            : .dunnettOneSided(loadings: loadings, degreesOfFreedom: degreesOfFreedom)
+    }
+
+    /// k 個獨立標準常態的最大絕對值除以共用的 √(V/ν)。
+    public static func studentizedMaximumModulus(comparisons: Int, degreesOfFreedom: Double) -> Self {
+        .dunnettTwoSided(loadings: [Double](repeating: 0, count: max(0, comparisons)), degreesOfFreedom: degreesOfFreedom)
+    }
 }

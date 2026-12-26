@@ -20,6 +20,20 @@ extension ProbabilityMath {
         return try .fromLog(tail, upper: x >= 0)
     }
 
+    /// 標準常態落在以 midpoint 為中心、寬 w 的區間內的對數機率。
+    /// 寬度極小時直接展開常態密度的積分，避免相近的兩個常態尾機率相減。
+    static func normalInterval(_ midpoint: Double, _ w: Double, _ logW: Double) throws -> Double {
+        let z = abs(midpoint)
+        if w * (1 + z) < 0.002 {
+            let zz = z * z, ww = w * w
+            let term = (zz - 1) / 24 + ww * (zz * zz - 6 * zz + 3) / 1_920
+            return logW - 0.5 * zz - halfLogTwoPi + log1p(ww * term)
+        }
+        let first = try normalTails(z - w / 2).logUpper
+        let last = try normalTails(z + w / 2).logUpper
+        return first + RandomMath.logComplement(last - first)
+    }
+
     /// 正規化不完全伽瑪函數。下尾以正項級數計算，上尾採連分數。
     /// DLMF 8.7.3、8.9.2。z 由極小乘積而來時另保留 logZ。
     static func gammaTails(_ shape: Double, z: Double, logZ: Double) throws -> ProbabilityTails {
