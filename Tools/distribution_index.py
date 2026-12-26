@@ -17,7 +17,7 @@ GROUPS = {
     "Noncentral": ("非中央分配與檢定統計量", "Noncentral.md"),
     "Composite": ("混合、截斷、設限與其餘組合", "Composite.md"),
 }
-BOOK = "https://github.com/StatSwift/StatSwift-lean/blob/feature/robert-casella-cards/library/methods/"
+BOOK = "https://github.com/usl-stat/USL-lean/blob/5b35a94bb3a51458638396734bfa54c126c70c37/library/methods/"
 
 
 def index(rows):
