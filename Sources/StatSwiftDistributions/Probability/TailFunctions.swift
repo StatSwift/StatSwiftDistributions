@@ -98,9 +98,16 @@ extension ProbabilityMath {
         guard (a + b).isFinite else { throw ProbabilityError.numerical("貝他形狀和") }
         let swap = logX - logY > log1p(a) - log1p(b)
         let x = exp(swap ? logY : logX)
-        let cf = try betaFraction(swap ? b : a, swap ? a : b, x)
         let front = betaFront(a, b, logX: logX, logY: logY)
-        return try .fromLog(front + log(cf) - log(swap ? b : a), upper: swap)
+        let first = swap ? b : a, second = swap ? a : b
+        if x >= 0.875 && first >= 16 {
+            let lx = swap ? logY : logX
+            let y = lx == 0 ? exp(swap ? logX : logY) : -expm1(lx)
+            let den = try betaLogDenominator(first, second, x, y)
+            return try .fromLog(front - den, upper: swap)
+        }
+        let cf = try betaFraction(first, second, x)
+        return try .fromLog(front + log(cf) - log(first), upper: swap)
     }
 
     /// x^a (1−x)^b / B(a,b) 的對數。形狀很大時以偏差項消掉相反的大數。
@@ -134,5 +141,37 @@ extension ProbabilityMath {
             if abs(ratio - 1) <= 4 * Double.ulpOfOne { return value }
         }
         throw ProbabilityError.didNotConverge("不完全貝他函數")
+    }
+
+    // DLMF 8.17.22–23。取奇數階收斂分數。先合併 1 和接近 −1 的奇數項，
+    // 把差寫成 y = 1−x 的多項式，避免以已捨入至 1 的 x 相減。
+    // 回傳 log(a / cf)，cf 是一般路徑 betaFraction 的值。
+    private static func betaLogDenominator(
+        _ a: Double, _ b: Double, _ x: Double, _ y: Double
+    ) throws -> Double {
+        // 將每個分母乘 a/scale，每個分子乘其平方。以 sqrt(b) 控制乘積量級。
+        let scale = sqrt(max(1, b))
+        let delta = (-b).addingProduct(a + b, y)
+        let initial = (a / (a + 1)) * ((delta + 1) / scale)
+        var value = initial, c = initial, d = 0.0
+        for i in 1...100_000 {
+            let k = Double(i), s = a + 2 * k
+            // 1 + d₂ₖ + d₂ₖ₊₁，公分母 s+1。
+            let extra = (2 * k * x) * ((b - k) / (s - 1))
+            let denominator = (a / (s + 1)) * ((delta + (1 + 2 * k) + extra) / scale)
+            // −d₂ₖ₋₁ d₂ₖ。分別作除法，避免計算 a²。
+            let r = (a / (s - 1)) * x
+            let pair = ((a + k - 1) / (s - 2)) * ((a + b + k - 1) / s)
+            let numerator = (k / scale) * ((b - k) / scale) * (r * r) * pair
+            if numerator == 0 { break }
+            d = 1 / guardSmall(denominator.addingProduct(numerator, d))
+            c = guardSmall(denominator + numerator / c)
+            let ratio = c * d
+            value *= ratio
+            if abs(ratio - 1) <= 4 * Double.ulpOfOne { break }
+            if i == 100_000 { throw ProbabilityError.didNotConverge("不完全貝他函數") }
+        }
+        guard value.isFinite, value > 0 else { throw ProbabilityError.numerical("不完全貝他函數") }
+        return log(value) + log(scale)
     }
 }
