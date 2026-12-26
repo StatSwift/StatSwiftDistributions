@@ -35,6 +35,18 @@ let draws = try tukey.sample(count: 100, using: &rng)
 
 參數慣例可對照 R 的 [t 分配](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html)與[貝他分配](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Beta.html)。
 
+## 卡方加權和與常態乘積
+
+| 建構器 | 定義 | 支撐集 |
+| --- | --- | --- |
+| `WeightedChiSquareDistribution(weights:degreesOfFreedom:noncentralities:normalStandardDeviation:)` | Σ wᵢ χ²(νᵢ, δᵢ) + σZ，各項獨立，權重可正可負 | 權重皆正且 σ = 0 時為 [0, ∞) |
+| `ProductNormalDistribution(means:standardDeviations:correlation:)` | 二元常態 (X, Y) 的乘積 XY，−1 < ρ < 1 | 全實數 |
+
+- 常態二次型 (Z+b)ᵀA(Z+b) 的權重是 A 的特徵值，非中央參數是位移在對應特徵向量上的投影平方。特徵值由呼叫端計算。相同權重的項會合併，只剩一項時直接使用卡方分配。參數化與例子見[卡方加權和](cards/weighted-chi-square.md)與[常態乘積](cards/product-normal.md)的方法卡。
+- 機率與密度都沿複數平面上的曲線反演動差母函數。曲線通過實軸上的鞍點，兩端彎向 exp(−sx) 衰減的方向，所以兩側的極小尾機率都直接計算。梯形法的步幅由 1/2 起減半，前後兩次的相對差小於 10⁻¹¹ 才停止，至多減半 12 次。
+- 權重正負並存、沒有常態項而且自由度總和不大於 2 時，密度在原點發散，傳回正無窮。常態乘積一律如此。
+- 以標準差為單位時，極接近原點（約 10⁻¹⁵⁰ 以內）的密度，以及權重正負並存、自由度總和只略大於 2 時的原點密度，可能回報數值錯誤或未收斂。常態乘積任一平均數超過標準差 10⁴ 倍時，兩項相消會損失有效位數。
+
 ## 學生化全距、相關係數與有限樣本 KS
 
 以下使用 `TestStatisticDistribution`。

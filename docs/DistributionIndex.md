@@ -1,6 +1,6 @@
 # 分配索引
 
-共 239 個具名分配入口與 17 種組合方式。按公開 Swift 入口計數。部分分配互為特例，中央與非中央卡方共用一個入口。請用中文名稱或 Swift 型別搜尋。各節附參數慣例、數值限制與可重現測試。
+共 241 個具名分配入口與 17 種組合方式。按公開 Swift 入口計數。部分分配互為特例，中央與非中央卡方共用一個入口。請用中文名稱或 Swift 型別搜尋。各節附參數慣例、數值限制與可重現測試。
 
 以 [JSON](distributions.json) 保存對照。書卡連到 Robert 與 Casella 附錄 A 的分配族，同一張卡可涵蓋單變量和多變量特例。
 
@@ -11,7 +11,7 @@
 | [實軸、有限區間與圓形](#group-real) | 48 | [說明](Real.md) |
 | [整數、次序與等候時間](#group-discrete) | 58 | [說明](Discrete.md) |
 | [向量、矩陣、聯合計數與排名](#group-vectors) | 51 | [說明](Vectors.md) |
-| [非中央分配與檢定統計量](#group-noncentral) | 16 | [說明](Noncentral.md) |
+| [非中央分配與檢定統計量](#group-noncentral) | 18 | [說明](Noncentral.md) |
 | [混合、截斷、設限與其餘組合](#group-composite) | 17 | [說明](Composite.md) |
 
 <a id="group-base"></a>
@@ -295,6 +295,8 @@
 | 非中央貝他分配 | [`NoncentralDistribution.beta`](../Sources/StatSwiftDistributions/Noncentral/NoncentralRatio.swift) | 形狀 α、β > 0，分子非中央參數 λ ≥ 0，[0, 1] | [測試](../Tests/StatSwiftDistributionsTests/Noncentral/NoncentralDistributionTests.swift) |
 | 雙非中央 F 分配 | [`NoncentralDistribution.doublyNoncentralF`](../Sources/StatSwiftDistributions/Noncentral/NoncentralRatio.swift) | 分子與分母自由度皆正，各有非負非中央參數，[0, ∞) | [測試](../Tests/StatSwiftDistributionsTests/Noncentral/NoncentralDistributionTests.swift) |
 | 雙非中央貝他分配 | [`NoncentralDistribution.doublyNoncentralBeta`](../Sources/StatSwiftDistributions/Noncentral/NoncentralRatio.swift) | 形狀 α、β > 0，兩個卡方各有非負非中央參數，[0, 1] | [測試](../Tests/StatSwiftDistributionsTests/Noncentral/NoncentralDistributionTests.swift) |
+| 卡方加權和（常態二次型） | [`WeightedChiSquareDistribution.init`](../Sources/StatSwiftDistributions/Noncentral/WeightedChiSquare.swift) | 權重 wᵢ 可正可負，自由度 νᵢ > 0，非中央參數 δᵢ ≥ 0，常態標準差 σ ≥ 0。權重皆正且 σ = 0 時為 [0, ∞)，皆負時為 (−∞, 0]，其餘為實數全域 | [測試](../Tests/StatSwiftDistributionsTests/Noncentral/QuadraticFormTests.swift) |
+| 兩個相關常態的乘積 | [`ProductNormalDistribution.init`](../Sources/StatSwiftDistributions/Noncentral/ProductNormal.swift) | 兩個平均數、兩個正標準差，相關係數 −1 &lt; ρ &lt; 1，實數全域，原點密度發散 | [測試](../Tests/StatSwiftDistributionsTests/Noncentral/QuadraticFormTests.swift) |
 | 學生化全距分配 | [`TestStatisticDistribution.studentizedRange`](../Sources/StatSwiftDistributions/Noncentral/StudentizedRange.swift) | 組數 k ≥ 2，ν > 0 或正無窮，[0, ∞) | [測試](../Tests/StatSwiftDistributionsTests/Noncentral/StudentizedRangeTests.swift) |
 | 多對一比較的最大 t 統計量（Dunnett 單尾） | [`TestStatisticDistribution.dunnettOneSided`](../Sources/StatSwiftDistributions/Noncentral/Dunnett.swift) | −1 &lt; λᵢ &lt; 1，相關係數 λᵢλⱼ，ν > 0 或正無窮，實數全域 | [測試](../Tests/StatSwiftDistributionsTests/Noncentral/DunnettTests.swift) |
 | 多對一比較的最大絕對 t 統計量（Dunnett 雙尾），含學生化最大模數 | [`TestStatisticDistribution.dunnettTwoSided`](../Sources/StatSwiftDistributions/Noncentral/Dunnett.swift) | −1 &lt; λᵢ &lt; 1，相關係數 λᵢλⱼ，ν > 0 或正無窮，[0, ∞) | [測試](../Tests/StatSwiftDistributionsTests/Noncentral/DunnettTests.swift) |
