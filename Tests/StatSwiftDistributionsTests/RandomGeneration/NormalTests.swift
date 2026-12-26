@@ -99,8 +99,8 @@ func cauchySqueezeNearZero() throws {
     let result = try rng.normalByCauchyRejection()
     let reference = try plain.acceptReject(
         proposal: { try $0.cauchy() },
-        logEnvelope: { log(2.0) - 0.5 - log1p($0 * $0) },
-        logTarget: { -0.5 * $0 * $0 }
+        logEnvelope: { (x: Double) -> Double in log(2.0) - 0.5 - log1p(x * x) },
+        logTarget: { (x: Double) -> Double in -0.5 * x * x }
     )
     #expect(result.attempts > 1 && result.attempts == reference.attempts)
     #expect(result.value == reference.value)
