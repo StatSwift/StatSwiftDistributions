@@ -119,6 +119,20 @@ print(try firstFailure.cdf(0.5), try reflected.quantile(0.5))
 
 `minimumOf:`、`maximumOf:` 接受非空的獨立分配陣列。最小值的上尾與最大值的下尾為各成分同側尾機率的乘積。另一尾依第一個超出界限的成分分割事件。整數極值的同值事件只計一次。
 
+## Tweedie 複合卜瓦松–伽瑪
+
+```swift
+import StatSwiftDistributions
+
+let claims = try TweedieDistribution(mean: 200, dispersion: 60, power: 1.6)
+print(try claims.probability(of: 0), try claims.quantile(0.99))
+```
+
+`TweedieDistribution` 是卜瓦松個獨立伽瑪金額的總和，零的機率為 exp(−λ)。冪次限 1 < p < 2。p 為 1、2、3 時分別是卜瓦松、伽瑪與逆高斯，請使用原有入口。參數換算見[方法卡](cards/tweedie.md)。
+
+- 密度與雙尾由次數最可能的項往兩側加總，至多 2,000,000 項。卜瓦松平均與該項次數都超過 1,000，而且超過伽瑪形狀 10 倍時，改為反演動差母函數。
+- p 很接近 1 時金額幾乎固定，密度有格點狀的起伏，仍使用級數。項數超過上限時擲出 `ProbabilityError.didNotConverge`。
+
 ## 精度與限制
 
 - 分位數以較小側的對數機率比較。無界支撐集先將搜尋步幅加倍，再用二分法。實數以浮點數序位二分，最多 64 步抵達相鄰浮點數。無法用 `Int` 表示的無窮分位數會擲出 `ProbabilityError.numerical`。使用端提供的分配須遵守原介面的雙尾、端點與分位數慣例。
