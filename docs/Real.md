@@ -52,6 +52,18 @@ let periodic = try bearing.periodicDensity(at: 0.3 + 2 * .pi)
 | Tukey λ 分配 | `tukeyLambda` | shape = λ，λ > 0 時 z 在 [−1/λ, 1/λ]，λ ≤ 0 時支撐集為 ℝ |
 | Tukey g 與 h 分配 | `tukeyGH` | g 為偏斜參數，h ≥ 0。h = 0 且 g ≠ 0 時 1 + gz ≥ 0，其餘支撐集為 ℝ |
 
+### 廣義雙曲分配
+
+`GeneralizedHyperbolicDistribution` 是獨立的型別，遵循 `ContinuousLaw`。它把常態的變異數與部分平均數換成同一個廣義逆高斯變數，尾端衰減接近指數，常用於報酬率。
+
+| 分配 | 建構器 | 參數與支撐集 |
+| --- | --- | --- |
+| 廣義雙曲分配 | `init(order:steepness:asymmetry:scale:location:)` | λ、α、β、δ、μ，須 α > \|β\|，δ > 0，支撐集為 ℝ。λ > 0 時 δ 可為 0 |
+| 常態逆高斯分配 | `normalInverseGaussian` | λ = −1/2 |
+| 變異伽瑪分配 | `varianceGamma` | X = μ + θG + σ√G·Z，G 為平均 1、變異數 ν 的伽瑪，支撐集為 ℝ |
+
+密度用修正貝索函數的對數計算，尾機率對混合變數的對數積分，兩側的極小尾機率都直接求得。λ = 1 為雙曲分配。α = \|β\| 的極限（含偏斜 t）不在範圍內，請用 `skewT`。λ 的絕對值極大時，正規化常數由相近的大數相減，誤差約與 λ log λ 的捨入誤差同量級。參數意義與例子見[方法卡](cards/generalized-hyperbolic.md)。
+
 ### 如何選擇偏斜和厚尾參數
 
 - 雙側尺度系列在 `location` 接合左右兩條曲線。以雙側尺度常態為例，落在左側的機率是 `leftScale / (leftScale + rightScale)`。雙側冪次指數另按每側的 Γ(1 + 1/shape) 加權。

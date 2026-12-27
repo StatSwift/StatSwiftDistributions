@@ -753,6 +753,30 @@
   },
   {
     "group": "Real",
+    "title": "廣義雙曲分配",
+    "api": "GeneralizedHyperbolicDistribution.init",
+    "parameters": "階數 λ，尾端速率 α > |β|，偏斜 β，尺度 δ > 0（λ > 0 時可為 0），位置 μ，支撐集為 ℝ",
+    "source": "Sources/StatSwiftDistributions/Real/GeneralizedHyperbolic.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/GeneralizedHyperbolicTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "常態逆高斯分配",
+    "api": "GeneralizedHyperbolicDistribution.normalInverseGaussian",
+    "parameters": "λ = −1/2 的廣義雙曲分配，α > |β|，δ > 0，支撐集為 ℝ",
+    "source": "Sources/StatSwiftDistributions/Real/GeneralizedHyperbolic.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/GeneralizedHyperbolicTests.swift"
+  },
+  {
+    "group": "Real",
+    "title": "變異伽瑪分配",
+    "api": "GeneralizedHyperbolicDistribution.varianceGamma",
+    "parameters": "標準差 σ > 0，位移 θ，伽瑪時間的變異數 ν > 0，位置 μ，支撐集為 ℝ。ν ≥ 2 時位置點的密度發散",
+    "source": "Sources/StatSwiftDistributions/Real/GeneralizedHyperbolic.swift",
+    "test": "Tests/StatSwiftDistributionsTests/Real/GeneralizedHyperbolicTests.swift"
+  },
+  {
+    "group": "Real",
     "title": "反正弦分配",
     "api": "BoundedDistribution.arcsine",
     "parameters": "[lower, upper]，預設 [0, 1]，兩端密度為正無窮",

@@ -83,6 +83,14 @@ struct PositiveGIG: PositiveKernel {
         rightSide = Side(logA: a + mode, logB: a - mode)
     }
 
+    /// log(2 K_p(b)) + b，K 為第二類修正貝索函數。b 很大時不必先算出極小的 K。
+    static func logScaledBessel(order p: Double, _ b: Double) throws -> Double {
+        if abs(p) == 0.5 { return ProbabilityMath.halfLogTwoPi - 0.5 * log(b) }
+        let kernel = try PositiveGIG(order: abs(p), concentration: b, scale: 1), m = kernel.mode
+        let half = sinh(0.5 * m)
+        return try abs(p) * m - 2 * b * half * half + kernel.logMass()
+    }
+
     private func logMass() throws -> Double { try log(left.integral() + rightSide.integral()) }
 
     private func loss(_ t: Double) -> Double { t < 0 ? left.loss(-t) : rightSide.loss(t) }

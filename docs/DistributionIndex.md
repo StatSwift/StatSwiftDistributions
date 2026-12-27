@@ -1,6 +1,6 @@
 # 分配索引
 
-共 241 個具名分配入口與 18 種組合方式。按公開 Swift 入口計數。部分分配互為特例，中央與非中央卡方共用一個入口。請用中文名稱或 Swift 型別搜尋。各節附參數慣例、數值限制與可重現測試。
+共 244 個具名分配入口與 18 種組合方式。按公開 Swift 入口計數。部分分配互為特例，中央與非中央卡方共用一個入口。請用中文名稱或 Swift 型別搜尋。各節附參數慣例、數值限制與可重現測試。
 
 以 [JSON](distributions.json) 保存對照。書卡連到 Robert 與 Casella 附錄 A 的分配族，同一張卡可涵蓋單變量和多變量特例。
 
@@ -8,7 +8,7 @@
 | --- | ---: | --- |
 | [基礎連續、計數與多元分配](#group-base) | 23 | [說明](../README.md) |
 | [正值、壽命與可靠度](#group-positive) | 43 | [說明](Positive.md) |
-| [實軸、有限區間與圓形](#group-real) | 48 | [說明](Real.md) |
+| [實軸、有限區間與圓形](#group-real) | 51 | [說明](Real.md) |
 | [整數、次序與等候時間](#group-discrete) | 58 | [說明](Discrete.md) |
 | [向量、矩陣、聯合計數與排名](#group-vectors) | 51 | [說明](Vectors.md) |
 | [非中央分配與檢定統計量](#group-noncentral) | 18 | [說明](Noncentral.md) |
@@ -132,6 +132,9 @@
 | 雙曲正弦與反雙曲正弦分配 | [`RealDistribution.sinhArcsinh`](../Sources/StatSwiftDistributions/Real/RealDistribution.swift) | skewness = ε，tailweight = δ > 0，sinh(δ asinh(z) − ε) 服從標準常態，支撐集為 ℝ | [測試](../Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift) |
 | Tukey λ 分配 | [`RealDistribution.tukeyLambda`](../Sources/StatSwiftDistributions/Real/RealDistribution.swift) | shape = λ，λ > 0 時 z 在 [−1/λ, 1/λ]，λ ≤ 0 時支撐集為 ℝ | [測試](../Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift) |
 | Tukey g 與 h 分配 | [`RealDistribution.tukeyGH`](../Sources/StatSwiftDistributions/Real/RealDistribution.swift) | g 為偏斜參數，h ≥ 0。h = 0 且 g ≠ 0 時 1 + gz ≥ 0，其餘支撐集為 ℝ | [測試](../Tests/StatSwiftDistributionsTests/Real/RealDistributionTests.swift) |
+| 廣義雙曲分配 | [`GeneralizedHyperbolicDistribution.init`](../Sources/StatSwiftDistributions/Real/GeneralizedHyperbolic.swift) | 階數 λ，尾端速率 α > &#124;β&#124;，偏斜 β，尺度 δ > 0（λ > 0 時可為 0），位置 μ，支撐集為 ℝ | [測試](../Tests/StatSwiftDistributionsTests/Real/GeneralizedHyperbolicTests.swift) |
+| 常態逆高斯分配 | [`GeneralizedHyperbolicDistribution.normalInverseGaussian`](../Sources/StatSwiftDistributions/Real/GeneralizedHyperbolic.swift) | λ = −1/2 的廣義雙曲分配，α > &#124;β&#124;，δ > 0，支撐集為 ℝ | [測試](../Tests/StatSwiftDistributionsTests/Real/GeneralizedHyperbolicTests.swift) |
+| 變異伽瑪分配 | [`GeneralizedHyperbolicDistribution.varianceGamma`](../Sources/StatSwiftDistributions/Real/GeneralizedHyperbolic.swift) | 標準差 σ > 0，位移 θ，伽瑪時間的變異數 ν > 0，位置 μ，支撐集為 ℝ。ν ≥ 2 時位置點的密度發散 | [測試](../Tests/StatSwiftDistributionsTests/Real/GeneralizedHyperbolicTests.swift) |
 | 反正弦分配 | [`BoundedDistribution.arcsine`](../Sources/StatSwiftDistributions/Real/BoundedDistribution.swift) | [lower, upper]，預設 [0, 1]，兩端密度為正無窮 | [測試](../Tests/StatSwiftDistributionsTests/Real/BoundedDistributionTests.swift) |
 | Kumaraswamy 分配 | [`BoundedDistribution.kumaraswamy`](../Sources/StatSwiftDistributions/Real/BoundedDistribution.swift) | alpha = a、beta = b 皆為正，[lower, upper]，上尾為 (1 − t^a)^b | [測試](../Tests/StatSwiftDistributionsTests/Real/BoundedDistributionTests.swift) |
 | 三角分配 | [`BoundedDistribution.triangular`](../Sources/StatSwiftDistributions/Real/BoundedDistribution.swift) | lower ≤ mode ≤ upper，支撐集為 [lower, upper] | [測試](../Tests/StatSwiftDistributionsTests/Real/BoundedDistributionTests.swift) |
