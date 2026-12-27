@@ -231,6 +231,20 @@ print(try dependence.cdf([0.3, 0.7]))
 
 三種阿基米德連接函數提供 `cdf`，抽樣分別使用共用的伽瑪、正穩定及對數級數亂數。密度由生成函數的高階導數計算，參考 [Hofert、Mächler 與 McNeil](https://arxiv.org/abs/1108.6032)。二維專用型別另提供 `conditionalCDF(_:givenFirst:)`，傳入第二座標與給定的第一座標，抽樣時使用這個條件分配的反函數。參數化對照可參考 [R copula 套件手冊](https://cran.r-project.org/web/packages/copula/copula.pdf)。
 
+## 矩形機率
+
+```swift
+import StatSwiftDistributions
+
+let scores = try EllipticalDistribution.studentT(
+    degreesOfFreedom: 12, location: [0, 0], scale: [[1, 0.5], [0.5, 1]]
+)
+let r = try scores.rectangleProbability(lower: [-.infinity, -.infinity], upper: [2.18, 2.18])
+print(r.value, r.errorEstimate, r.converged, r.method)
+```
+
+`rectangleProbability` 計算多元常態或多元 t 落在上下界之間的機率，界限可為正負無窮。常態三維、t 二維以內採確定性求積，更高維採隨機平移格點。`errorEstimate` 是誤差估計，不是嚴格的誤差界。維度高或容許差小時計算較久，超過 `maximumEvaluations` 會傳回目前估計並把 `converged` 設為 `false`。見[方法卡](cards/rectangle-probability.md)。
+
 ## 計算上限與驗證
 
 - 以矩陣階數直接配置陣列時，矩陣貝他、LKJ、均勻球面與球體的維度上限為 4096，正交標架的列數上限也為 4096。球的半徑須為正且是正規浮點數。角中央高斯至少二維。
