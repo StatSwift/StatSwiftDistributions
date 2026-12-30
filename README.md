@@ -2,7 +2,7 @@
 
 Swift 的機率分配與可重現抽樣。用分配本身表達參數和支撐集，模型、估計規則與數值求解各自由使用端指定。套件可單獨使用，沒有其他 Swift 套件相依。Swift 6.0 以上，macOS 14 以上。
 
-[分配索引](docs/DistributionIndex.md)可用中文名稱或 Swift 型別查詢 244 個具名入口與 18 種組合方式。每筆都列出參數、支撐集、實作與測試。部分分配互為特例。若要匯入自己的文件或分析工具，可直接讀取 [JSON 目錄](docs/distributions.json)。
+[分配索引](docs/DistributionIndex.md)可用中文名稱或 Swift 型別查詢 246 個具名入口與 18 種組合方式。每筆都列出參數、支撐集、實作與測試。部分分配互為特例。若要匯入自己的文件或分析工具，可直接讀取 [JSON 目錄](docs/distributions.json)。
 
 | 想解決的問題 | 選擇分配 |
 | --- | --- |
@@ -14,6 +14,13 @@ Swift 的機率分配與可重現抽樣。用分配本身表達參數和支撐�
 | 零膨脹、觀測界限、成分混合、最大值 | [組合分配](docs/Composite.md) |
 
 [大自由度的尾機率與分位數](docs/LargeShapeTails.md)說明中央 t、F 和貝他分配共用的補數運算、何時須重算，以及 60 組高精度核對。
+
+## 序位、混合與比較資料
+
+- [二元標準常態的對數矩形機率](docs/cards/bivariate-normal-rectangle.md)可直接建立序位列聯表，同時取得各格對上下界及相關係數的對數梯度。
+- [高斯 copula 聯合概似](docs/cards/gaussian-copula-likelihood.md)支援兩個整數邊際，或連續與整數各一個邊際。
+- [條件秩分配](docs/cards/conditional-rank.md)處理 Mann–Whitney 與 Wilcoxon 的同秩，並可指定零差處理方式。
+- [部分排名與成對選擇](docs/cards/partial-ranking.md)依給定的候選集合計算前 k 名或兩個項目間的勝負機率。
 
 ## 快速開始
 

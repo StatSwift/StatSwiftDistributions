@@ -124,7 +124,8 @@ struct RectangleProbabilityTests {
         let d = 6, target = try law(equal(d, 0.3))
         let lower = [Double](repeating: -1, count: d), upper = [Double](repeating: 1, count: d)
         let a = try target.rectangleProbability(lower: lower, upper: upper, absoluteTolerance: 1e-4)
-        #expect(a == (try target.rectangleProbability(lower: lower, upper: upper, absoluteTolerance: 1e-4)))
+        let repeated = try target.rectangleProbability(lower: lower, upper: upper, absoluteTolerance: 1e-4)
+        #expect(a == repeated)
         let other = try target.rectangleProbability(lower: lower, upper: upper, absoluteTolerance: 1e-4, seed: 7)
         #expect(a.value != other.value && abs(a.value - other.value) < 2e-4)
         let short = try target.rectangleProbability(

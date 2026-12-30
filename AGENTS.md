@@ -1,9 +1,9 @@
 <!-- statswift-guide:start 由 StatSwift 的 Tools/AgentGuides 產生，請勿手改這一段 -->
 # StatSwiftDistributions
 
-機率分配。一維與多元分配、密度、上下尾機率、分位數、亂數和組合分配。
+機率分配。一維與多元分配、密度、上下尾機率、分位數、亂數和組合分配。提供序位常態對數機率、條件精確秩、部分排名及混合邊際。
 
-- 公開入口：`ContinuousDistribution`
+- 公開入口：`ContinuousDistribution`、`BivariateNormalRectangle`、`ConditionalRankDistribution`、`PlackettLuceDistribution`、`EllipticalCopula`
 - 不依賴其他 StatSwift 套件
 - 建置與測試：在這個 repo 的根目錄執行 `swift test`
 

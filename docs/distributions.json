@@ -1089,6 +1089,22 @@
   },
   {
     "group": "Discrete",
+    "title": "含同秩的 Wilcoxon 正秩和",
+    "api": "ConditionalRankDistribution.wilcoxonSignedRank",
+    "parameters": "有限配對差，支援去零與 Pratt 規則，機率表座標為 2W⁺",
+    "source": "Sources/StatSwiftDistributions/Discrete/ConditionalRankDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/ConditionalRankTests.swift"
+  },
+  {
+    "group": "Discrete",
+    "title": "含同秩的 Mann–Whitney U",
+    "api": "ConditionalRankDistribution.mannWhitney",
+    "parameters": "兩組非空有限樣本，固定同秩樣式，機率表座標為 2U",
+    "source": "Sources/StatSwiftDistributions/Discrete/ConditionalRankDistribution.swift",
+    "test": "Tests/StatSwiftDistributionsTests/ConditionalRankTests.swift"
+  },
+  {
+    "group": "Discrete",
     "title": "二元游程數",
     "api": "DiscreteMassTable.runs",
     "parameters": "固定兩類數目 a、b 隨機排列，兩類皆有時取 2…min(a+b,2 min(a,b)+1)，單類取 1，空樣本取 0",

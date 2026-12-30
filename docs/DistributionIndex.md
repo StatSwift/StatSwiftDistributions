@@ -1,6 +1,6 @@
 # 分配索引
 
-共 244 個具名分配入口與 18 種組合方式。按公開 Swift 入口計數。部分分配互為特例，中央與非中央卡方共用一個入口。請用中文名稱或 Swift 型別搜尋。各節附參數慣例、數值限制與可重現測試。
+共 246 個具名分配入口與 18 種組合方式。按公開 Swift 入口計數。部分分配互為特例，中央與非中央卡方共用一個入口。請用中文名稱或 Swift 型別搜尋。各節附參數慣例、數值限制與可重現測試。
 
 以 [JSON](distributions.json) 保存對照。書卡連到 Robert 與 Casella 附錄 A 的分配族，同一張卡可涵蓋單變量和多變量特例。
 
@@ -9,7 +9,7 @@
 | [基礎連續、計數與多元分配](#group-base) | 23 | [說明](../README.md) |
 | [正值、壽命與可靠度](#group-positive) | 43 | [說明](Positive.md) |
 | [實軸、有限區間與圓形](#group-real) | 51 | [說明](Real.md) |
-| [整數、次序與等候時間](#group-discrete) | 58 | [說明](Discrete.md) |
+| [整數、次序與等候時間](#group-discrete) | 60 | [說明](Discrete.md) |
 | [向量、矩陣、聯合計數與排名](#group-vectors) | 51 | [說明](Vectors.md) |
 | [非中央分配與檢定統計量](#group-noncentral) | 18 | [說明](Noncentral.md) |
 | [混合、截斷、設限與其餘組合](#group-composite) | 18 | [說明](Composite.md) |
@@ -183,6 +183,8 @@
 | Wallenius 非中央超幾何 | [`DiscreteMassTable.walleniusNoncentralHypergeometric`](../Sources/StatSwiftDistributions/Discrete/SamplingTables.swift) | 逐次不放回，每個剩餘標記的相對權重為 odds > 0，標記數為 max(0,d+M−N)…min(d,M) | [測試](../Tests/StatSwiftDistributionsTests/Discrete/MassTableTests.swift) |
 | Wilcoxon 符號秩和 | [`DiscreteMassTable.wilcoxonSignedRank`](../Sources/StatSwiftDistributions/Discrete/RankTables.swift) | 無零差、無同秩，獨立等機率正負號下的正秩和，0…n(n+1)/2 | [測試](../Tests/StatSwiftDistributionsTests/Discrete/RankTableTests.swift) |
 | Mann–Whitney U | [`DiscreteMassTable.mannWhitney`](../Sources/StatSwiftDistributions/Discrete/RankTables.swift) | 無同秩且組別可交換，第一組秩和減最小秩和，0…mn | [測試](../Tests/StatSwiftDistributionsTests/Discrete/RankTableTests.swift) |
+| 含同秩的 Wilcoxon 正秩和 | [`ConditionalRankDistribution.wilcoxonSignedRank`](../Sources/StatSwiftDistributions/Discrete/ConditionalRankDistribution.swift) | 有限配對差，支援去零與 Pratt 規則，機率表座標為 2W⁺ | [測試](../Tests/StatSwiftDistributionsTests/ConditionalRankTests.swift) |
+| 含同秩的 Mann–Whitney U | [`ConditionalRankDistribution.mannWhitney`](../Sources/StatSwiftDistributions/Discrete/ConditionalRankDistribution.swift) | 兩組非空有限樣本，固定同秩樣式，機率表座標為 2U | [測試](../Tests/StatSwiftDistributionsTests/ConditionalRankTests.swift) |
 | 二元游程數 | [`DiscreteMassTable.runs`](../Sources/StatSwiftDistributions/Discrete/RankTables.swift) | 固定兩類數目 a、b 隨機排列，兩類皆有時取 2…min(a+b,2 min(a,b)+1)，單類取 1，空樣本取 0 | [測試](../Tests/StatSwiftDistributionsTests/Discrete/RankTableTests.swift) |
 | 隨機排列固定點數 | [`DiscreteMassTable.fixedPoints`](../Sources/StatSwiftDistributions/Discrete/RankTables.swift) | n 個相異元素均勻排列，0…n 內可達的固定點數，不可能恰為 n−1 | [測試](../Tests/StatSwiftDistributionsTests/Discrete/RankTableTests.swift) |
 | 隨機排列逆序數 | [`DiscreteMassTable.inversions`](../Sources/StatSwiftDistributions/Discrete/RankTables.swift) | n 個相異元素均勻排列，逆序對數為 0…n(n−1)/2 | [測試](../Tests/StatSwiftDistributionsTests/Discrete/RankTableTests.swift) |
